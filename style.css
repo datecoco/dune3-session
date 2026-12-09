@@ -168,9 +168,9 @@ html,body{width:100%;height:100%;background:#000;overflow:hidden;color:var(--ink
 #s3 .quote .ol{font-family:"Noto Serif KR","Nanum Myeongjo",serif;font-weight:700;-webkit-text-stroke:0;text-shadow:none;letter-spacing:-.025em;font-size:72px;line-height:1.5;color:#f4efe6}
 #s3 .quote .att{font-family:"Pretendard","Noto Sans KR",sans-serif;font-weight:500;-webkit-text-stroke:0;text-shadow:none;font-size:30px;letter-spacing:.12em;color:var(--sand);margin-top:56px}
 /* 1페이지 배경음악 */
-#s0 .thumperbg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-/* 재생 버튼: 썸퍼 꼭대기(둥근 머리) 위에 얹음. 위치는 left/top으로 조절 */
-.musicbtn{position:absolute;left:955px;top:66px;transform:translate(-50%,-50%);width:108px;height:108px;border-radius:50%;border:1.5px solid rgba(244,239,230,.38);background:transparent;color:rgba(244,239,230,.78);font-size:40px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:border-color .3s,color .3s}
+#s0 .dunesbg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
+/* 재생 버튼: 사막 화면 가운데. 위치는 left/top으로 조절 */
+.musicbtn{position:absolute;left:960px;top:540px;transform:translate(-50%,-50%);width:108px;height:108px;border-radius:50%;border:1.5px solid rgba(244,239,230,.38);background:transparent;color:rgba(244,239,230,.78);font-size:40px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:border-color .3s,color .3s}
 .musicbtn .ic{transform:translateX(3px);font-family:sans-serif}
 .musicbtn.on .ic{transform:none;font-size:34px;letter-spacing:.04em}
 .musicbtn:hover{border-color:rgba(228,154,69,.8);color:#e49a45}
@@ -258,4 +258,9 @@ html,body{width:100%;height:100%;background:#000;overflow:hidden;color:var(--ink
 .pie .hw.lb{font-size:26px}
 
 /* 1페이지 대기 화면에는 글자 없음 */
-body:has(#s0.active) #hint{display:none}
+body:has(#s0.active) #hint,body:has(#sEnd.active) #hint{display:none}
+
+/* 마지막 장: 리산 알 가입 삼창 */
+.chant{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:var(--serif);text-align:center}
+.chant .chantline{font-weight:900;font-size:150px;line-height:1.38;letter-spacing:.04em;color:#f4efe6}
+.chant .chantsub{margin-top:54px;font-family:"Pretendard","Noto Sans KR",sans-serif;font-weight:500;font-size:26px;letter-spacing:.42em;text-indent:.42em;color:rgba(228,154,69,.75)}
