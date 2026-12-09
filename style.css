@@ -39,7 +39,7 @@ html,body{width:100%;height:100%;background:#000;overflow:hidden;color:var(--ink
 .center-stack .small{margin-top:56px}
 /* photo + text layouts */
 .photo{position:absolute;background-size:cover;background-position:center}
-.quote .ol{font-size:70px;line-height:1.45;display:block;white-space:nowrap}
+.quote .ol{font-size:64px;line-height:1.45;display:block;white-space:nowrap}
 .quote .att{font-size:40px;margin-top:40px;color:rgba(255,255,255,.85);display:block}
 /* next floor */
 #vimeoWrap{position:absolute;inset:0;background:#000}
