@@ -210,7 +210,6 @@
     try { const f = p.getIframe(); f.setAttribute('allow', 'autoplay; encrypted-media; fullscreen; picture-in-picture'); } catch (e) {}
   }
 
-  window.__players = players;
 
   /* ---- Vimeo: Next Floor ---- */
   let vp = null, nfPlaying = false, nfDone = false;
