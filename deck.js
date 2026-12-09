@@ -38,7 +38,7 @@
     const d = document.createElement('div');
     d.className = 'sw f'; d.style.left = (120 + i * (w + 24)) + 'px'; d.style.width = w + 'px';
     d.innerHTML = `<div class="c" style="background:${p.h}"></div><div class="n">${p.n}</div><div class="h">${p.h}</div>`;
-    pal.appendChild(d);
+      if (pal) pal.appendChild(d);
   });
   const songsEl = document.getElementById('songs');
   SONGS.forEach((x, i) => {
@@ -69,12 +69,6 @@
     cur = i;
     const s = slides[i];
     const isCover = i === 0;
-    document.getElementById('hdr').style.display = isCover ? 'none' : '';
-    document.getElementById('ftr').style.display = isCover ? 'none' : '';
-    document.getElementById('hdrText').textContent = '듄을 왜 봐야 하느냐 · ' + (s.dataset.section || '');
-    const tag = document.getElementById('hdrTag');
-    tag.textContent = s.dataset.tag || ''; tag.style.display = s.dataset.tag ? '' : 'none';
-    document.getElementById('pageNo').textContent = String(i + 1).padStart(2, '0') + ' / ' + N;
     if (location.hash !== '#' + (i + 1)) history.replaceState(null, '', '#' + (i + 1));
     enter(i);
   }
@@ -128,7 +122,7 @@
   function yt(key, el, vid, opts = {}) {
     return new Promise(res => whenYT(() => {
       if (players[key]) return res(players[key]);
-      const p = new YT.Player(el, Object.assign({ width: '100%', height: '100%', videoId: vid, events: { onReady: () => res(p) } }, ytOpts, opts));
+      const p = new YT.Player(el, Object.assign({ width: '100%', height: '100%', videoId: vid, events: { onReady: () => { allowAutoplay(p); res(p); } } }, ytOpts, opts));
       players[key] = p;
     }));
   }
@@ -138,12 +132,23 @@
     const t = setInterval(() => { v -= step; if (v <= 0) { clearInterval(t); p.pauseVideo(); p.setVolume(100); } else p.setVolume(v); }, 50);
   }
 
-  // 표지 F1
-  const f1btn = document.getElementById('f1btn'); let f1on = false;
-  f1btn.addEventListener('click', async () => {
-    const p = await yt('cover', 'ytCover', F1.id);
-    if (!f1on) { p.setVolume(100); p.unMute(); p.seekTo(F1.start, true); p.playVideo(); f1on = true; f1btn.textContent = '❚❚ F1'; f1btn.classList.add('on'); }
-    else { p.pauseVideo(); f1on = false; f1btn.textContent = '♪ F1'; f1btn.classList.remove('on'); }
+  // 배경음악 F1 (1페이지)
+  const f1btn = document.getElementById('f1btn'); let f1on = false, bgmFadeT = null;
+  function bgmIcon() { f1btn.querySelector('.ic').textContent = f1on ? '❚❚' : '▶'; f1btn.classList.toggle('on', f1on); }
+  function bgmFade(ms = 1800) {
+    const p = players.bgm; if (!p || !f1on) return;
+    f1on = false; bgmIcon();
+    clearInterval(bgmFadeT);
+    let v = p.getVolume(); const step = v / (ms / 50);
+    bgmFadeT = setInterval(() => { v -= step; if (v <= 0 || !f1on && v < step) { clearInterval(bgmFadeT); p.pauseVideo(); p.setVolume(100); } else p.setVolume(v); }, 50);
+  }
+  f1btn.addEventListener('click', () => {
+    const p = players.bgm;
+    if (!p) return;
+    clearInterval(bgmFadeT);
+    if (!f1on) { p.setVolume(100); p.unMute(); if (p.getCurrentTime() < 0.5) p.seekTo(F1.start, true); p.playVideo(); f1on = true; }
+    else { p.pauseVideo(); f1on = false; }
+    bgmIcon();
     focusBack();
   });
 
@@ -155,16 +160,17 @@
     if (songBtn) { songBtn.classList.remove('on'); songBtn.querySelector('.ic').textContent = '▶'; songBtn.querySelector('.bar').style.width = '0'; }
     songBtn = null;
   }
-  songsEl.addEventListener('click', async e => {
+  songsEl.addEventListener('click', e => {
     const b = e.target.closest('.song'); if (!b) return;
     if (songBtn === b) { stopSong(); return; }
     stopSong();
     const x = SONGS[+b.dataset.i];
+    const p = players.songs; if (!p) return;
     songBtn = b; b.classList.add('on'); b.querySelector('.ic').textContent = '❚❚';
-    const p = await yt('songs', 'ytSongs', x.id);
-    if (songBtn !== b) return;
+    bgmFade();
     p.unMute(); p.setVolume(100);
     p.loadVideoById({ videoId: x.id, startSeconds: x.start, endSeconds: x.start + SONG_LEN });
+    p.playVideo();
     const bar = b.querySelector('.bar'); let began = null;
     songTimer = setInterval(() => {
       const t = p.getCurrentTime ? p.getCurrentTime() : 0;
@@ -178,9 +184,10 @@
 
   // 소리 데모
   let soundTimer = null;
-  async function playSound(muted, btn) {
-    const p = await yt('sound', 'ytSound', SOUND.id);
+  function playSound(muted, btn) {
+    const p = players.sound; if (!p) return;
     clearInterval(soundTimer);
+    bgmFade();
     document.getElementById('mutePlay').classList.toggle('on', btn.id === 'mutePlay');
     document.getElementById('soundPlay').classList.toggle('on', btn.id === 'soundPlay');
     muted ? p.mute() : (p.unMute(), p.setVolume(100));
@@ -193,12 +200,24 @@
   document.getElementById('mutePlay').addEventListener('click', e => playSound(true, e.currentTarget));
   document.getElementById('soundPlay').addEventListener('click', e => playSound(false, e.currentTarget));
 
+  // 플레이어 미리 생성 (클릭 순간에 사용자 제스처가 유지되도록)
+  whenYT(() => {
+    yt('bgm', 'ytBgm', F1.id);
+    yt('songs', 'ytSongs', SONGS[0].id);
+    yt('sound', 'ytSound', SOUND.id);
+  });
+  function allowAutoplay(p) {
+    try { const f = p.getIframe(); f.setAttribute('allow', 'autoplay; encrypted-media; fullscreen; picture-in-picture'); } catch (e) {}
+  }
+
+  window.__players = players;
+
   /* ---- Vimeo: Next Floor ---- */
   let vp = null, nfPlaying = false, nfDone = false;
   const nfBtn = document.getElementById('nfPlay'), nfEnd = document.getElementById('nfEnd');
   function vimeo() {
     if (vp) return vp;
-    const f = document.getElementById('vimeo'); f.src = f.dataset.src;
+    const f = document.getElementById('vimeo'); if (!f.getAttribute('src')) f.src = f.dataset.src;
     vp = new Vimeo.Player(f);
     vp.on('timeupdate', d => {
       if (!nfDone && d.seconds >= NF_STOP) { nfDone = true; vp.pause(); nfPlaying = false; nfEnd.classList.add('on'); }
@@ -207,12 +226,12 @@
     vp.on('pause', () => { nfPlaying = false; if (!nfDone) { nfBtn.style.display = ''; nfBtn.textContent = '▶ 이어 보기'; } });
     return vp;
   }
-  async function nfToggle() {
+  function nfToggle() {
     const p = vimeo();
     if (nfDone) return;
     if (nfPlaying) { p.pause(); } else {
-      if (nfBtn.textContent.includes('같이')) await p.setCurrentTime(0).catch(() => {});
-      p.play().catch(() => {});
+      if (nfBtn.textContent.includes('같이')) { p.setCurrentTime(0).catch(() => {}); }
+      p.play().catch(err => { console.warn('vimeo play', err && err.name); });
     }
     focusBack();
   }
@@ -222,11 +241,12 @@
   /* ---- 슬라이드 진입/이탈 ---- */
   function enter(i) {
     const id = slides[i].id;
-    if (id === 's4' || id === 's3' || id === 's5') vimeo(); // 미리 로드
+    if (id === 's4') vimeo(); // 미리 로드
+    // 자체 영상/소리가 있는 슬라이드에 오면 배경음악 페이드아웃
+    if (['s4', 's7', 's8'].includes(id)) bgmFade();
   }
   function leave(i) {
     const id = slides[i].id;
-    if (id === 's1' && f1on) { fadeOut(players.cover, 2000); f1on = false; f1btn.textContent = '♪ F1'; f1btn.classList.remove('on'); }
     if (id === 's4' && vp) vp.pause().catch(() => {});
     if (id === 's7') stopSong();
     if (id === 's8' && players.sound) { players.sound.pauseVideo(); clearInterval(soundTimer); }

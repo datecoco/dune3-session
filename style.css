@@ -1,3 +1,6 @@
+@font-face{font-family:"Pretendard";src:url(font/Pretendard-Regular.subset.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Pretendard";src:url(font/Pretendard-Medium.subset.woff2) format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:"Pretendard";src:url(font/Pretendard-SemiBold.subset.woff2) format("woff2");font-weight:600;font-display:swap}
 :root{
   --W:1920px;--H:1080px;--m:120px;--g:24px;--col:118px;
   --ink:#f4efe6;--char:#141112;--char2:#1d1a1a;--sand:#b49474;--spice:#e49a45;
@@ -30,8 +33,8 @@ html,body{width:100%;height:100%;background:#000;overflow:hidden;color:var(--ink
 /* cover */
 #s1{background:#000}
 #s1 img.cover{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
-#f1btn{position:absolute;right:28px;bottom:24px;z-index:5;font-size:18px;padding:10px 18px;background:rgba(0,0,0,.45);border-color:rgba(255,255,255,.25);color:rgba(255,255,255,.8)}
-#f1btn.on{background:rgba(0,0,0,.6);color:#fff;border-color:rgba(255,255,255,.5)}
+#f1btn_old{z-index:5;font-size:18px;padding:10px 18px;background:rgba(0,0,0,.45);border-color:rgba(255,255,255,.25);color:rgba(255,255,255,.8)}
+#f1btn_old.on{background:rgba(0,0,0,.6);color:#fff;border-color:rgba(255,255,255,.5)}
 .ytbox{position:absolute;width:320px;height:180px;left:-9999px;top:0;opacity:0;pointer-events:none}
 /* foucault */
 .center-stack{position:absolute;left:0;right:0;top:0;bottom:0;display:flex;flex-direction:column;justify-content:center;align-items:center;transform:translateY(-4%);text-align:center}
@@ -149,3 +152,62 @@ html,body{width:100%;height:100%;background:#000;overflow:hidden;color:var(--ink
 .legend+.legend .lg{height:auto;min-height:52px}
 
 .tlsvg .tbt{font-family:var(--serif);font-size:40px;font-weight:900;fill:#fff}
+
+.pie .in1{font-family:var(--serif);font-weight:900;font-size:34px;fill:#fff}
+.pie .in2{font-family:"Noto Sans KR",sans-serif;font-size:21px;fill:rgba(255,255,255,.78)}
+.pie .rim{font-family:"Noto Sans KR",sans-serif;font-size:21px;font-weight:600;fill:rgba(255,255,255,.72)}
+.pie .co1{font-family:var(--serif);font-weight:900;font-size:28px;fill:#fff}
+.pie .co2{font-family:"Noto Sans KR",sans-serif;font-size:20px;fill:rgba(255,255,255,.62)}
+.pie .cap1{font-family:var(--serif);font-weight:900;font-size:34px;fill:#fff}
+.pie .cap2{font-family:"Noto Sans KR",sans-serif;font-size:21px;fill:rgba(255,255,255,.55)}
+.pie .tick{font-family:"Noto Sans KR",sans-serif;font-size:20px;fill:rgba(255,255,255,.6)}
+.pie .f{transform:none}
+.rlegend{top:790px}
+
+/* 빌뇌브: 굵은 외곽선 대신 단정한 명조 + 가는 산세리프 서명 */
+#s3 .quote .ol{font-family:"Noto Serif KR","Nanum Myeongjo",serif;font-weight:700;-webkit-text-stroke:0;text-shadow:none;letter-spacing:-.025em;font-size:72px;line-height:1.5;color:#f4efe6}
+#s3 .quote .att{font-family:"Pretendard","Noto Sans KR",sans-serif;font-weight:500;-webkit-text-stroke:0;text-shadow:none;font-size:30px;letter-spacing:.12em;color:var(--sand);margin-top:56px}
+/* 1페이지 배경음악 */
+.musicbtn{position:absolute;left:50%;top:50%;transform:translate(-50%,-54%);width:132px;height:132px;border-radius:50%;border:1.5px solid rgba(244,239,230,.38);background:transparent;color:rgba(244,239,230,.78);font-size:40px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:border-color .3s,color .3s}
+.musicbtn .ic{transform:translateX(3px);font-family:sans-serif}
+.musicbtn.on .ic{transform:none;font-size:34px;letter-spacing:.04em}
+.musicbtn:hover{border-color:rgba(228,154,69,.8);color:#e49a45}
+
+.pie .bd-date{font-size:18px;fill:rgba(255,255,255,.6);paint-order:stroke;stroke:#141112;stroke-width:6px}
+
+.pie .co3{font-family:"Noto Sans KR",sans-serif;font-size:19px;font-weight:600;fill:rgba(228,154,69,.9)}
+.pie .co1{font-size:30px}
+
+/* 굿즈 */
+#sG .gcol{top:196px}
+.gcards{display:flex;gap:16px;margin-top:18px}
+.gcard{margin:0;background:#1d1a1a;border:1px solid rgba(255,255,255,.1);display:flex;flex-direction:column;overflow:hidden}
+.gcard img,.gcard video{display:block;width:100%;object-fit:cover;background:#111}
+.gcard img.fit{object-fit:contain;background:#cdbb9d}
+.gcard figcaption{padding:10px 14px 12px;font-family:"Noto Sans KR",sans-serif}
+.gcard figcaption b{display:block;font-family:var(--serif);font-weight:900;font-size:26px;color:#fff}
+.gcard figcaption span{display:block;font-size:18px;line-height:1.45;color:rgba(255,255,255,.72);margin-top:4px}
+.gcard figcaption em,.gline em{display:block;font-style:normal;font-size:18px;font-weight:700;color:#e49a45;margin-top:4px}
+.gcard.wide{flex-direction:row;width:544px;height:520px}
+.gcard.wide img{width:300px;height:100%}
+.gcard.wide figcaption{align-self:center}
+.gcards.two .gcard{width:264px}
+.gcards.two .gcard img{height:380px}
+.gcards.lotte .gcard.video{width:344px}
+.gcards.lotte .gcard.video video{height:430px}
+.lside{display:flex;flex-direction:column;gap:16px;width:184px}
+.lside .gcard img{height:172px}
+.lside .gcard figcaption{padding:8px 10px}
+.lside .gcard figcaption b{font-size:20px}
+.gline{margin-top:16px;padding-top:12px;border-top:1px solid rgba(255,255,255,.12);font-family:"Noto Sans KR",sans-serif}
+.gline b{display:block;font-family:var(--serif);font-weight:900;font-size:24px;color:#fff}
+.gline span{display:block;font-size:18px;color:rgba(255,255,255,.7);margin-top:3px;line-height:1.45}
+.gline.pend b,.gline.pend span{color:rgba(255,255,255,.42)}
+
+.lside .gcard figcaption b{font-size:19px;white-space:nowrap;letter-spacing:-.03em}
+#sG .gline span{word-break:keep-all}
+
+#bgmHost{position:absolute;left:1px;top:1px;width:220px;height:124px;opacity:.01;pointer-events:none;z-index:0}
+
+.gcards.cgv .gcard.ph{width:544px}
+.gcard.ph .phbox{height:380px;display:flex;align-items:center;justify-content:center;font-family:"Noto Sans KR",sans-serif;font-size:24px;color:rgba(255,255,255,.38);background:repeating-linear-gradient(135deg,#1b1818 0 14px,#1f1b1b 14px 28px);border-bottom:1px dashed rgba(255,255,255,.15)}
