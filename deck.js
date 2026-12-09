@@ -1,6 +1,6 @@
 (() => {
   /* ===== 설정 (시작 초는 여기서 바꾸면 됨) ===== */
-  const BGM_WAIT = { id: 'a5Wq4OKY6SE', start: 0 };        // 1페이지 대기 화면 배경음악: 듄 2 OST "A Time of Quiet Between the Storms" (WaterTower Music 공식) — 여기 id만 바꾸면 됨
+  const BGM_WAIT = { id: 'a5Wq4OKY6SE', start: 0 };        // 1페이지 대기 화면 배경음악: 듄 1 OST "Ripples in the Sand" (공식 업로드) — 여기 id만 바꾸면 됨
   const SONGS = [
     { t: 'The Lion King', s: 'Circle of Life', id: 'GibiNy4d4gc', start: 0 },
     { t: 'Pirates of the Caribbean', s: "He's a Pirate", id: '-4vKTf8f7qk', start: 0 },
