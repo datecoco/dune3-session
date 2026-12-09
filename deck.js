@@ -2,11 +2,11 @@
   /* ===== 설정 (시작 초는 여기서 바꾸면 됨) ===== */
   const F1 = { id: 'rSM_TJ5p5L4', start: 0 };              // 표지 입장곡: F1
   const SONGS = [
-    { t: '라이온 킹', s: 'Circle of Life', id: 'GibiNy4d4gc', start: 0 },
-    { t: '캐리비안의 해적', s: "He's a Pirate", id: '-4vKTf8f7qk', start: 0 },
-    { t: '다크 나이트 라이즈', s: 'Deshi Basara 챈트', id: 'Fs7FIJHLD48', start: 96 },
-    { t: '인셉션', s: 'Dream Is Collapsing', id: 'rSM_TJ5p5L4', start: 748 },
-    { t: '듄', s: 'Ripples in the Sand', id: 'rSM_TJ5p5L4', start: 1931 },
+    { t: 'The Lion King', s: 'Circle of Life', id: 'GibiNy4d4gc', start: 0 },
+    { t: 'Pirates of the Caribbean', s: "He's a Pirate", id: '-4vKTf8f7qk', start: 0 },
+    { t: 'The Dark Knight Rises', s: 'Why Do We Fall?', id: 'Fs7FIJHLD48', start: 96 },
+    { t: 'Inception', s: 'Dream Is Collapsing', id: 'rSM_TJ5p5L4', start: 630 },
+    { t: 'Dune', s: 'Ripples in the Sand', id: 'rSM_TJ5p5L4', start: 1931 },
   ];
   const SONG_LEN = 20;
   const SOUND = { id: '8g18jFHCLXk', start: 0, len: 15 };    // 듄 공식 메인 예고편 첫 15초
