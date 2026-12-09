@@ -230,3 +230,20 @@ html,body{width:100%;height:100%;background:#000;overflow:hidden;color:var(--ink
 .person .pname{margin-top:40px;font-size:72px;letter-spacing:.02em}
 
 .pie .hw.num{font-family:"Pretendard","Noto Sans KR",sans-serif;font-weight:500;font-size:17px;fill:#5a4a3a}
+
+/* 푸코: 사진 없이 인용만, 단정한 명조 */
+.fq .ol{font-family:"Noto Serif KR","Nanum Myeongjo",serif;font-weight:700;-webkit-text-stroke:0;text-shadow:none;letter-spacing:-.025em;font-size:68px;line-height:1.6;color:#f4efe6}
+.fq .att{font-family:"Pretendard","Noto Sans KR",sans-serif;font-weight:500;font-size:30px;letter-spacing:.1em;color:var(--sand);margin-top:60px}
+
+.pie .hw.mo{font-size:30px;fill:#4a3b2c}
+.pie .hw.mid{font-size:36px;fill:#c0622a}
+
+.pie .hw.zs{font-size:26px}
+.pie .hw.zt{font-size:24px;fill:#5a4a3a}
+.pie .hw.mid2{font-size:34px;fill:#5a4a3a}
+.pie .hw.bd2{font-family:"Gaegu","Nanum Pen Script",cursive;font-weight:700;font-size:30px;fill:#2e2620}
+
+.pie .hw.sm2{font-size:26px;fill:#2e2620}
+
+.jyear{margin-top:44px;font-family:"Pretendard","Noto Sans KR",sans-serif;font-weight:600;font-size:32px;line-height:1.5;color:#f4efe6}
+.jyear span{font-weight:400;font-size:24px;color:rgba(244,239,230,.6)}
