@@ -9,7 +9,6 @@
     { t: 'Dune', s: 'Ripples in the Sand', id: 'rSM_TJ5p5L4', start: 1931 },
   ];
   const SONG_LEN = 20;
-  const SOUND = { id: '8g18jFHCLXk', start: 0, len: 15 };    // 듄 공식 메인 예고편 첫 15초
   const NF_START = 38;                                       // 오프닝 크레딧이 끝나고 장면이 시작되는 지점
   const NF_STOP = 300;                                       // Next Floor 5:00에서 멈춤                                       // Next Floor 5:00에서 멈춤
   const PALETTE = [                                          // 듄 스틸 6장 k-means 추출
@@ -185,29 +184,10 @@
     focusBack();
   });
 
-  // 소리 데모
-  let soundTimer = null;
-  function playSound(muted, btn) {
-    const p = players.sound; if (!p) return;
-    clearInterval(soundTimer);
-    bgmFade();
-    document.getElementById('mutePlay').classList.toggle('on', btn.id === 'mutePlay');
-    document.getElementById('soundPlay').classList.toggle('on', btn.id === 'soundPlay');
-    muted ? p.mute() : (p.unMute(), p.setVolume(100));
-    p.seekTo(SOUND.start, true); p.playVideo();
-    soundTimer = setInterval(() => {
-      if (p.getCurrentTime() >= SOUND.start + SOUND.len) { p.pauseVideo(); clearInterval(soundTimer); btn.classList.remove('on'); }
-    }, 100);
-    focusBack();
-  }
-  document.getElementById('mutePlay').addEventListener('click', e => playSound(true, e.currentTarget));
-  document.getElementById('soundPlay').addEventListener('click', e => playSound(false, e.currentTarget));
-
   // 플레이어 미리 생성 (클릭 순간에 사용자 제스처가 유지되도록)
   whenYT(() => {
     yt('bgm', 'ytBgm', F1.id);
     yt('songs', 'ytSongs', SONGS[0].id);
-    yt('sound', 'ytSound', SOUND.id);
   });
   function onYTState(e) {
     // 배경음악은 끝날 때까지 계속 반복
@@ -252,13 +232,12 @@
     const id = slides[i].id;
     if (id === 's4') vimeo(); // 미리 로드
     // 자체 영상/소리가 있는 슬라이드에 오면 배경음악 페이드아웃
-    if (['s4', 's7', 's8'].includes(id)) bgmFade();
+    if (['s4', 's7'].includes(id)) bgmFade();
   }
   function leave(i) {
     const id = slides[i].id;
     if (id === 's4' && vp) vp.pause().catch(() => {});
     if (id === 's7') stopSong();
-    if (id === 's8' && players.sound) { players.sound.pauseVideo(); clearInterval(soundTimer); }
   }
 
   /* ---- 시작 ---- */
