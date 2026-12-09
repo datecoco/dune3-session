@@ -293,3 +293,14 @@ body:has(#s0.active) #hint,body:has(#sEnd.active) #hint{display:none}
 #sGold .goldimg .gr{fill:none;stroke:rgba(255,236,170,.55);stroke-width:2;vector-effect:non-scaling-stroke}
 #sGold .goldimg .gp{fill:none;stroke:rgba(255,230,150,.95);stroke-width:2.6;vector-effect:non-scaling-stroke;stroke-linejoin:round}
 #sGold .goldratio{left:0;right:0;top:770px;text-align:center;font-size:170px;line-height:1.1;letter-spacing:.04em}
+
+/* 보색 대비 장 */
+#sComp .comptitle{left:0;right:0;top:64px;text-align:center;font-size:44px;letter-spacing:.06em}
+#sComp .compimg{position:absolute;left:80px;top:300px;width:1180px;height:492px}
+#sComp .compimg img{display:block;width:100%;height:100%;object-fit:cover}
+#sComp .wheel{position:absolute;left:1330px;top:170px;width:500px;height:500px}
+#sComp .compword{left:1330px;width:500px;top:690px;text-align:center;font-size:96px;letter-spacing:.12em}
+#sComp .compsw{position:absolute;left:1352px;top:840px;width:220px;text-align:center}
+#sComp .compsw.b{left:1590px}
+#sComp .compsw .chip{width:220px;height:96px;border:1.5px solid rgba(244,239,230,.35)}
+#sComp .compsw .hx{margin-top:12px;font-family:"Pretendard","Noto Sans KR",sans-serif;font-size:28px;letter-spacing:.06em;color:rgba(244,239,230,.75)}
