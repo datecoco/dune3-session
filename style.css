@@ -247,3 +247,5 @@ html,body{width:100%;height:100%;background:#000;overflow:hidden;color:var(--ink
 
 .jyear{margin-top:44px;font-family:"Pretendard","Noto Sans KR",sans-serif;font-weight:600;font-size:32px;line-height:1.5;color:#f4efe6}
 .jyear span{font-weight:400;font-size:24px;color:rgba(244,239,230,.6)}
+
+.pie .hw.lb{font-size:26px}
