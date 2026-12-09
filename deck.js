@@ -4,13 +4,14 @@
   const SONGS = [
     { t: '라이온 킹', s: 'Circle of Life', id: 'GibiNy4d4gc', start: 0 },
     { t: '캐리비안의 해적', s: "He's a Pirate", id: '-4vKTf8f7qk', start: 0 },
-    { t: '다크 나이트 라이즈', s: 'Deshi Basara 챈트', id: 'Fs7FIJHLD48', start: 0 },
-    { t: '인셉션', s: 'Dream Is Collapsing', id: 'rSM_TJ5p5L4', start: 630 },
-    { t: '듄', s: 'Ripples in the Sand', id: 'rSM_TJ5p5L4', start: 1841 },
+    { t: '다크 나이트 라이즈', s: 'Deshi Basara 챈트', id: 'Fs7FIJHLD48', start: 96 },
+    { t: '인셉션', s: 'Dream Is Collapsing', id: 'rSM_TJ5p5L4', start: 748 },
+    { t: '듄', s: 'Ripples in the Sand', id: 'rSM_TJ5p5L4', start: 1931 },
   ];
   const SONG_LEN = 20;
   const SOUND = { id: '8g18jFHCLXk', start: 0, len: 15 };    // 듄 공식 메인 예고편 첫 15초
-  const NF_STOP = 300;                                       // Next Floor 5:00에서 멈춤
+  const NF_START = 38;                                       // 오프닝 크레딧이 끝나고 장면이 시작되는 지점
+  const NF_STOP = 300;                                       // Next Floor 5:00에서 멈춤                                       // Next Floor 5:00에서 멈춤
   const PALETTE = [                                          // 듄 스틸 6장 k-means 추출
     { n: '깊은 차콜', h: '#1A1516' },
     { n: '사막 모래', h: '#B49474' },
@@ -68,7 +69,9 @@
     frags(i).forEach((g, k) => setG(g, k < fragsOn));
     cur = i;
     const s = slides[i];
-    const isCover = i === 0;
+    const pn = document.getElementById('pageNo');
+    pn.textContent = (i + 1) + ' / ' + N;
+    pn.style.display = i <= 1 ? 'none' : '';
     if (location.hash !== '#' + (i + 1)) history.replaceState(null, '', '#' + (i + 1));
     enter(i);
   }
@@ -122,7 +125,7 @@
   function yt(key, el, vid, opts = {}) {
     return new Promise(res => whenYT(() => {
       if (players[key]) return res(players[key]);
-      const p = new YT.Player(el, Object.assign({ width: '100%', height: '100%', videoId: vid, events: { onReady: () => { allowAutoplay(p); res(p); } } }, ytOpts, opts));
+      const p = new YT.Player(el, Object.assign({ width: '100%', height: '100%', videoId: vid, events: { onReady: () => { allowAutoplay(p); res(p); }, onStateChange: e => onYTState(e) } }, ytOpts, opts));
       players[key] = p;
     }));
   }
@@ -206,6 +209,12 @@
     yt('songs', 'ytSongs', SONGS[0].id);
     yt('sound', 'ytSound', SOUND.id);
   });
+  function onYTState(e) {
+    // 배경음악은 끝날 때까지 계속 반복
+    if (players.bgm && e.target === players.bgm && e.data === YT.PlayerState.ENDED && f1on) {
+      e.target.seekTo(0, true); e.target.playVideo();
+    }
+  }
   function allowAutoplay(p) {
     try { const f = p.getIframe(); f.setAttribute('allow', 'autoplay; encrypted-media; fullscreen; picture-in-picture'); } catch (e) {}
   }
@@ -218,6 +227,7 @@
     if (vp) return vp;
     const f = document.getElementById('vimeo'); if (!f.getAttribute('src')) f.src = f.dataset.src;
     vp = new Vimeo.Player(f);
+    vp.ready().then(() => vp.getCurrentTime().then(t => { if (t < NF_START) vp.setCurrentTime(NF_START).catch(() => {}); })).catch(() => {});
     vp.on('timeupdate', d => {
       if (!nfDone && d.seconds >= NF_STOP) { nfDone = true; vp.pause(); nfPlaying = false; nfEnd.classList.add('on'); }
     });
@@ -229,7 +239,7 @@
     const p = vimeo();
     if (nfDone) return;
     if (nfPlaying) { p.pause(); } else {
-      if (nfBtn.textContent.includes('같이')) { p.setCurrentTime(0).catch(() => {}); }
+      if (nfBtn.textContent.includes('같이')) { p.setCurrentTime(NF_START).catch(() => {}); }
       p.play().catch(err => { console.warn('vimeo play', err && err.name); });
     }
     focusBack();
@@ -250,18 +260,6 @@
     if (id === 's7') stopSong();
     if (id === 's8' && players.sound) { players.sound.pauseVideo(); clearInterval(soundTimer); }
   }
-
-  /* ---- DESIGN NOTE 데모 ---- */
-  const s5 = document.getElementById('s5'), g5 = document.getElementById('gridBtn5');
-  g5.addEventListener('click', () => { const on = s5.classList.toggle('grid-on'); g5.classList.toggle('on', on); g5.textContent = on ? '그리드 끄기' : '그리드 보기'; });
-  document.querySelectorAll('[data-mini]').forEach(b => b.addEventListener('click', () => {
-    document.getElementById('mini').classList.toggle('after', b.dataset.mini === 'after');
-    document.querySelectorAll('[data-mini]').forEach(x => x.classList.toggle('on', x === b));
-  }));
-  document.querySelectorAll('[data-opt]').forEach(b => b.addEventListener('click', () => {
-    document.getElementById('opt').classList.toggle('optical', b.dataset.opt === 'optical');
-    document.querySelectorAll('[data-opt]').forEach(x => x.classList.toggle('on', x === b));
-  }));
 
   /* ---- 시작 ---- */
   const start = parseInt(location.hash.slice(1));
