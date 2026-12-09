@@ -1,10 +1,10 @@
 (() => {
   /* ===== 설정 (시작 초는 여기서 바꾸면 됨) ===== */
-  const F1 = { id: 'rSM_TJ5p5L4', start: 0 };              // 표지 입장곡: F1
+  const BGM_WAIT = { id: 'rSM_TJ5p5L4', start: 0 };        // 1페이지 대기 화면 배경음악 (여기 id만 바꾸면 됨)
   const SONGS = [
     { t: 'The Lion King', s: 'Circle of Life', id: 'GibiNy4d4gc', start: 0 },
     { t: 'Pirates of the Caribbean', s: "He's a Pirate", id: '-4vKTf8f7qk', start: 0 },
-    { t: 'The Dark Knight Rises', s: 'Why Do We Fall?', id: 'Fs7FIJHLD48', start: 96 },
+    { t: 'F1', s: 'F1', id: 'YhX_Woa3kVA', start: 33 },   // Hans Zimmer, F1 The Movie (2025) 메인 테마 · 0:33 드럼 비트
     { t: 'Inception', s: 'Dream Is Collapsing', id: 'rSM_TJ5p5L4', start: 630 },
     { t: 'Dune', s: 'Ripples in the Sand', id: 'rSM_TJ5p5L4', start: 1931 },
   ];
@@ -134,7 +134,7 @@
     const t = setInterval(() => { v -= step; if (v <= 0) { clearInterval(t); p.pauseVideo(); p.setVolume(100); } else p.setVolume(v); }, 50);
   }
 
-  // 배경음악 F1 (1페이지)
+  // 배경음악 (1페이지 대기 화면)
   const f1btn = document.getElementById('f1btn'); let f1on = false, bgmFadeT = null;
   function bgmIcon() { f1btn.querySelector('.ic').textContent = f1on ? '❚❚' : '▶'; f1btn.classList.toggle('on', f1on); }
   function bgmFade(ms = 1800) {
@@ -148,7 +148,7 @@
     const p = players.bgm;
     if (!p) return;
     clearInterval(bgmFadeT);
-    if (!f1on) { p.setVolume(100); p.unMute(); if (p.getCurrentTime() < 0.5) p.seekTo(F1.start, true); p.playVideo(); f1on = true; }
+    if (!f1on) { p.setVolume(100); p.unMute(); if (p.getCurrentTime() < 0.5) p.seekTo(BGM_WAIT.start, true); p.playVideo(); f1on = true; }
     else { p.pauseVideo(); f1on = false; }
     bgmIcon();
     focusBack();
@@ -186,7 +186,7 @@
 
   // 플레이어 미리 생성 (클릭 순간에 사용자 제스처가 유지되도록)
   whenYT(() => {
-    yt('bgm', 'ytBgm', F1.id);
+    yt('bgm', 'ytBgm', BGM_WAIT.id);
     yt('songs', 'ytSongs', SONGS[0].id);
   });
   function onYTState(e) {

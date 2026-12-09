@@ -168,10 +168,17 @@ html,body{width:100%;height:100%;background:#000;overflow:hidden;color:var(--ink
 #s3 .quote .ol{font-family:"Noto Serif KR","Nanum Myeongjo",serif;font-weight:700;-webkit-text-stroke:0;text-shadow:none;letter-spacing:-.025em;font-size:72px;line-height:1.5;color:#f4efe6}
 #s3 .quote .att{font-family:"Pretendard","Noto Sans KR",sans-serif;font-weight:500;-webkit-text-stroke:0;text-shadow:none;font-size:30px;letter-spacing:.12em;color:var(--sand);margin-top:56px}
 /* 1페이지 배경음악 */
-.musicbtn{position:absolute;left:50%;top:50%;transform:translate(-50%,-54%);width:132px;height:132px;border-radius:50%;border:1.5px solid rgba(244,239,230,.38);background:transparent;color:rgba(244,239,230,.78);font-size:40px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:border-color .3s,color .3s}
+#s0 .thumperbg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+/* 재생 버튼: 썸퍼 꼭대기(둥근 머리) 위에 얹음. 위치는 left/top으로 조절 */
+.musicbtn{position:absolute;left:955px;top:66px;transform:translate(-50%,-50%);width:108px;height:108px;border-radius:50%;border:1.5px solid rgba(244,239,230,.38);background:transparent;color:rgba(244,239,230,.78);font-size:40px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:border-color .3s,color .3s}
 .musicbtn .ic{transform:translateX(3px);font-family:sans-serif}
 .musicbtn.on .ic{transform:none;font-size:34px;letter-spacing:.04em}
 .musicbtn:hover{border-color:rgba(228,154,69,.8);color:#e49a45}
+#s0 .musicbtn{background:rgba(20,16,12,.42);border-color:rgba(244,239,230,.7);color:rgba(244,239,230,.92);box-shadow:0 4px 24px rgba(0,0,0,.35);backdrop-filter:blur(2px)}
+#s0 .musicbtn:hover{border-color:#e49a45;color:#e49a45}
+.musicbtn .ring{position:absolute;inset:-4px;border-radius:50%;border:2px solid rgba(244,239,230,.55);opacity:0;animation:thumpPulse 3.2s ease-out infinite;pointer-events:none}
+.musicbtn.on .ring{animation:none;opacity:0}
+@keyframes thumpPulse{0%{transform:scale(1);opacity:.6}70%{transform:scale(1.45);opacity:0}100%{transform:scale(1.45);opacity:0}}
 
 .pie .bd-date{font-size:18px;fill:rgba(255,255,255,.6);paint-order:stroke;stroke:#141112;stroke-width:6px}
 
@@ -249,3 +256,6 @@ html,body{width:100%;height:100%;background:#000;overflow:hidden;color:var(--ink
 .jyear span{font-weight:400;font-size:24px;color:rgba(244,239,230,.6)}
 
 .pie .hw.lb{font-size:26px}
+
+/* 1페이지 대기 화면에는 글자 없음 */
+body:has(#s0.active) #hint{display:none}
