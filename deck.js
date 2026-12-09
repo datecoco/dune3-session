@@ -4,7 +4,7 @@
   const SONGS = [
     { t: 'The Lion King', s: 'Circle of Life', id: 'GibiNy4d4gc', start: 0 },
     { t: 'Pirates of the Caribbean', s: "He's a Pirate", id: '-4vKTf8f7qk', start: 0 },
-    { t: 'F1', s: 'F1', id: 'YhX_Woa3kVA', start: 33 },   // Hans Zimmer, F1 The Movie (2025) 메인 테마 · 0:33 드럼 비트
+    { t: 'F1 The Movie', s: 'F1 (Main Theme)', id: 'YhX_Woa3kVA', start: 33 },   // Hans Zimmer, F1 The Movie (2025) 메인 테마 · 0:33 드럼 비트
     { t: 'Inception', s: 'Dream Is Collapsing', id: 'rSM_TJ5p5L4', start: 630 },
     { t: 'Dune', s: 'Ripples in the Sand', id: 'rSM_TJ5p5L4', start: 1931 },
   ];
