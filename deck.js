@@ -1,6 +1,7 @@
 (() => {
   /* ===== 설정 (시작 초는 여기서 바꾸면 됨) ===== */
   const BGM_WAIT = { id: 'igtwOdqboT0', start: 0 };        // 1페이지 대기 화면 배경음악: 듄 2 OST "A Time of Quiet Between the Storms" (WaterTower Music 공식) — 여기 id만 바꾸면 됨
+  const WAIT_MAX_SEC = 270;                                  // 대기 배경음악은 누른 뒤 4분 30초까지만, 그 뒤 3초 동안 줄어들며 멈춤
   const SONGS = [
     { t: 'The Lion King', s: 'Circle of Life', id: 'GibiNy4d4gc', start: 0 },
     { t: 'Pirates of the Caribbean', s: "He's a Pirate", id: '-4vKTf8f7qk', start: 0 },
@@ -140,17 +141,42 @@
   function bgmFade(ms = 1800) {
     const p = players.bgm; if (!p || !f1on) return;
     f1on = false; bgmIcon();
+    clearWaitLimit();
     clearInterval(bgmFadeT);
     let v = p.getVolume(); const step = v / (ms / 50);
     bgmFadeT = setInterval(() => { v -= step; if (v <= 0 || !f1on && v < step) { clearInterval(bgmFadeT); p.pauseVideo(); p.setVolume(100); } else p.setVolume(v); }, 50);
   }
+  // 4분 30초 제한 (누른 순간부터 셈)
+  let waitLimitT = null;
+  function clearWaitLimit() { clearTimeout(waitLimitT); waitLimitT = null; }
+  function armWaitLimit() {
+    clearWaitLimit();
+    waitLimitT = setTimeout(() => { waitLimitT = null; bgmFade(3000); }, WAIT_MAX_SEC * 1000);
+  }
+  let bgmWantPlay = false;   // 플레이어가 준비되기 전에 눌렀을 때
+  function bgmStart(p) {
+    try { p.unMute(); p.setVolume(100); } catch (e) {}
+    try { if (p.getCurrentTime() < 0.5) p.seekTo(BGM_WAIT.start, true); } catch (e) {}
+    p.playVideo();
+    f1on = true; bgmIcon();
+    armWaitLimit();
+    // 시작이 막혔으면(버퍼링 등) 잠깐 뒤 한 번 더 시도
+    setTimeout(() => {
+      if (!f1on) return;
+      try { const st = p.getPlayerState(); if (st !== 1 && st !== 3) { p.unMute(); p.playVideo(); } } catch (e) {}
+    }, 1200);
+  }
   f1btn.addEventListener('click', () => {
     const p = players.bgm;
-    if (!p) return;
     clearInterval(bgmFadeT);
-    if (!f1on) { p.setVolume(100); p.unMute(); if (p.getCurrentTime() < 0.5) p.seekTo(BGM_WAIT.start, true); p.playVideo(); f1on = true; }
-    else { p.pauseVideo(); f1on = false; }
-    bgmIcon();
+    if (!f1on) {
+      if (!p || typeof p.playVideo !== 'function') { bgmWantPlay = true; f1on = true; bgmIcon(); }
+      else bgmStart(p);
+    } else {
+      bgmWantPlay = false; clearWaitLimit();
+      if (p && p.pauseVideo) p.pauseVideo();
+      f1on = false; bgmIcon();
+    }
     focusBack();
   });
 
@@ -186,7 +212,7 @@
 
   // 플레이어 미리 생성 (클릭 순간에 사용자 제스처가 유지되도록)
   whenYT(() => {
-    yt('bgm', 'ytBgm', BGM_WAIT.id);
+    yt('bgm', 'ytBgm', BGM_WAIT.id).then(p => { if (bgmWantPlay) { bgmWantPlay = false; bgmStart(p); } });
     yt('songs', 'ytSongs', SONGS[0].id);
   });
   function onYTState(e) {

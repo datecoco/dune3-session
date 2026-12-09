@@ -264,3 +264,14 @@ body:has(#s0.active) #hint,body:has(#sEnd.active) #hint{display:none}
 .chant{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:var(--serif);text-align:center}
 .chant .chantline{font-weight:900;font-size:150px;line-height:1.38;letter-spacing:.04em;color:#f4efe6}
 .chant .chantsub{margin-top:54px;font-family:"Pretendard","Noto Sans KR",sans-serif;font-weight:500;font-size:26px;letter-spacing:.42em;text-indent:.42em;color:rgba(228,154,69,.75)}
+
+/* 1페이지 재생 버튼: 다른 장의 페이지 번호 자리(오른쪽 아래)에 작게 */
+#s0 .cornerbtn{position:absolute;right:54px;bottom:22px;width:48px;height:48px;border-radius:50%;border:1.5px solid rgba(244,239,230,.55);background:rgba(20,16,12,.35);color:rgba(244,239,230,.85);font-size:18px;cursor:pointer;display:flex;align-items:center;justify-content:center;z-index:31;padding:0;transition:border-color .3s,color .3s}
+#s0 .cornerbtn .ic{transform:translateX(1px);font-family:sans-serif;line-height:1}
+#s0 .cornerbtn.on .ic{transform:none;font-size:15px;letter-spacing:.02em}
+#s0 .cornerbtn:hover{border-color:#e49a45;color:#e49a45}
+
+/* 세계관 STEP 1: 시간 압축 슬라이드의 빨간 B 표시 (같은 색·크기 비율·글꼴) */
+.bmark-row{display:flex;align-items:center;gap:20px}
+.bmark{flex:none}
+.bmark text{font-family:"Gaegu","Nanum Pen Script",cursive;font-weight:700;font-size:30px;fill:#2e2620}
