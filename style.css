@@ -305,17 +305,19 @@ body:has(#s0.active) #hint,body:has(#sEnd.active) #hint{display:none}
 #sComp .compsw .chip{width:220px;height:96px;border:1.5px solid rgba(244,239,230,.35)}
 #sComp .compsw .hx{margin-top:12px;font-family:"Pretendard","Noto Sans KR",sans-serif;font-size:28px;letter-spacing:.06em;color:rgba(244,239,230,.75)}
 
-/* 죽은 시인의 사회 · 취향과 안목 */
-#sDps .dps-en{left:0;right:0;top:118px;text-align:center;font-family:"Noto Serif KR","Noto Serif",serif;font-weight:700;font-size:132px;letter-spacing:.01em;color:#f4efe6;line-height:1.15}
-#sDps .dps-ko{left:0;right:0;top:318px;text-align:center;font-family:var(--serif);font-weight:700;font-size:104px;letter-spacing:-.02em;color:rgba(244,239,230,.92);line-height:1.2}
-#sDps .hl{color:var(--spice)}
-
-#sDps .dps-fix{left:1086px;top:462px;width:300px;text-align:center;font-family:var(--serif);font-weight:900;font-size:60px;line-height:1.2;color:var(--spice);letter-spacing:.02em}
-#sDps .dps-line{left:0;right:0;top:640px;text-align:center;font-family:var(--serif);font-weight:700;font-size:52px;color:rgba(244,239,230,.85);letter-spacing:-.01em}
-#sDps .dps-line .sep{color:rgba(244,239,230,.4);margin:0 14px}
-#sDps .dps-pair{position:absolute;left:0;right:0;top:790px;display:flex;justify-content:center;align-items:flex-start;gap:110px}
-#sDps .dps-col{width:520px;text-align:center}
-#sDps .dps-col .k{font-family:var(--serif);font-weight:900;font-size:92px;color:rgba(244,239,230,.7);letter-spacing:.04em;line-height:1.1}
-#sDps .dps-col .k.on{color:#fff}
-#sDps .dps-col .v{margin-top:22px;font-family:"Pretendard","Noto Sans KR",sans-serif;font-weight:500;font-size:34px;color:var(--sand);letter-spacing:.04em}
-#sDps .dps-arr{font-family:var(--serif);font-size:80px;color:var(--spice);line-height:1.15;margin-top:4px}
+/* 하츠네 미쿠 · 취향과 안목 */
+#sDps .mikuimg{position:absolute;left:170px;top:70px;width:560px;height:853px}
+#sDps .mikuimg img{display:block;width:100%;height:100%;object-fit:contain}
+#sDps .miku-src{left:170px;width:560px;top:950px}
+#sDps .miku-col{top:250px}
+#sDps .miku-col.t{left:820px;width:380px;text-align:center}
+#sDps .miku-col.a{left:1300px;width:520px}
+#sDps .miku-col .k{font-family:var(--serif);font-weight:900;font-size:104px;line-height:1.1;letter-spacing:.04em;color:rgba(244,239,230,.62)}
+#sDps .miku-col.a .k{color:#fff}
+#sDps .miku-col .v{margin-top:18px;font-family:var(--serif);font-weight:700;font-size:52px;color:var(--sand);letter-spacing:-.01em}
+#sDps .miku-vs{left:1200px;top:262px;width:1px;height:520px;background:rgba(244,239,230,.16)}
+#sDps .pts{list-style:none;margin-top:70px}
+#sDps .pts li{position:relative;padding-left:34px;margin-top:30px;font-family:"Pretendard","Noto Sans KR",sans-serif;font-weight:500;font-size:36px;line-height:1.3;color:rgba(244,239,230,.88);letter-spacing:.01em;white-space:nowrap}
+#sDps .pts li::before{content:"";position:absolute;left:0;top:.55em;width:12px;height:12px;border-radius:50%;background:#39C5BB}
+#sDps .pts li .swatch{display:inline-block;width:44px;height:44px;vertical-align:-8px;margin-right:14px;border:1.5px solid rgba(244,239,230,.35)}
+#sDps .pts li .hx{margin-left:10px;font-size:28px;color:rgba(244,239,230,.55);letter-spacing:.05em}
