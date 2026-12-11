@@ -257,6 +257,7 @@
   function enter(i) {
     const id = slides[i].id;
     if (id === 's4') vimeo(); // 미리 로드
+    const gv = document.querySelector('#sGold video'); if (gv) { if (id === 'sGold') { try { gv.currentTime = 0; } catch (e) {} gv.play().catch(() => {}); } else gv.pause(); }
     // 자체 영상/소리가 있는 슬라이드에 오면 배경음악 페이드아웃
     if (['s4', 's7'].includes(id)) bgmFade();
   }
