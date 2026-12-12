@@ -1,6 +1,6 @@
 (() => {
   /* ===== 설정 (시작 초는 여기서 바꾸면 됨) ===== */
-  const BGM_WAIT = { id: 'igtwOdqboT0', start: 0 };        // 1페이지 대기 화면 배경음악: 듄 2 OST "A Time of Quiet Between the Storms" (WaterTower Music 공식) — 여기 id만 바꾸면 됨
+  const BGM_WAIT = { file: 'audio/bgm_wait.m4a', start: 0 };        // 1페이지 대기 화면 배경음악: 듄 2 OST "A Time of Quiet Between the Storms" (WaterTower Music 공식) — 여기 id만 바꾸면 됨
   const WAIT_MAX_SEC = 270;                                  // 대기 배경음악은 누른 뒤 4분 30초까지만, 그 뒤 3초 동안 줄어들며 멈춤
   const SONGS = [
     { t: 'The Lion King', s: 'Circle of Life', id: 'GibiNy4d4gc', start: 0 },
@@ -10,6 +10,24 @@
     { t: 'Dune', s: 'Ripples in the Sand', id: 'rSM_TJ5p5L4', start: 1931 },
   ];
   const SONG_LEN = 20;
+
+  /* ===== 보색 대비 장: 왼쪽 예시 목록 =====
+     예시 그림을 바꿀 때는 이 배열만 고치면 됨.
+     - img: 그림 파일 경로 (img/compx/ 폴더에 넣기)
+     - src: 그림 아래 작은 출처 줄 (작품명 · 작가)
+     - a, b: 색상환에서 강조할 보색 두 가지 (hex)
+     목록이 비어 있으면 왼쪽은 비워 두고, 색상환은 듄의 주황↔파랑을 보여 줌.
+     마지막 예시 뒤에는 다시 첫 예시로 돌아감.
+     그림이 2장 이상이면 COMP_INTERVAL마다 자동으로 넘어감 (클릭 없음). */
+  const COMP_EXAMPLES = [
+    { img: 'img/compx/cafe_terrace.jpg',      src: '「밤의 카페 테라스」 · 빈센트 반 고흐 · 1888', a: '#E2B93B', b: '#2F5AA8' },   // 노랑 ↔ 파랑
+    { img: 'img/compx/night_cafe.jpg',        src: '「밤의 카페」 · 빈센트 반 고흐 · 1888',         a: '#B8322A', b: '#2E7D4F' },   // 빨강 ↔ 초록
+    { img: 'img/compx/impression_sunrise.jpg',src: '「인상, 해돋이」 · 클로드 모네 · 1872',         a: '#E8742A', b: '#3A6FA8' },   // 주황 ↔ 파랑
+    { img: 'img/compx/irises.jpg',            src: '「붓꽃」 · 빈센트 반 고흐 · 1890',             a: '#3B4FA0', b: '#D9BE3E' },   // 파랑 ↔ 노랑
+    { img: 'img/compx/girl_pearl.jpg',        src: '「진주 귀걸이를 한 소녀」 · 요하네스 베르메르 · 1665', a: '#3F5C9E', b: '#D4B24C' }, // 파랑 ↔ 노랑
+  ];
+  const COMP_INTERVAL = 3000;
+  const COMP_DUNE_PAIR = { a: '#C8762E', b: '#2F6FA8' };   // 듄 장면: 사막·스파이스 주황 ↔ 프레멘의 파란 눈
   const NF_START = 38;                                       // 오프닝 크레딧이 끝나고 장면이 시작되는 지점
   const NF_STOP = 300;                                       // Next Floor 5:00에서 멈춤                                       // Next Floor 5:00에서 멈춤
   const PALETTE = [                                          // 듄 스틸 6장 k-means 추출
@@ -116,23 +134,36 @@
   addEventListener('blur', focusBack);
   addEventListener('hashchange', () => { const n = parseInt(location.hash.slice(1)); if (n && n - 1 !== cur) go(n - 1); });
 
-  /* ---- YouTube ---- */
-  let ytReady = false; const ytQueue = [];
-  window.onYouTubeIframeAPIReady = () => { ytReady = true; ytQueue.splice(0).forEach(f => f()); };
-  const whenYT = f => ytReady ? f() : ytQueue.push(f);
-  const ytOpts = { playerVars: { controls: 0, rel: 0, modestbranding: 1, playsinline: 1, disablekb: 1, iv_load_policy: 3 } };
-  const players = {};
-  function yt(key, el, vid, opts = {}) {
-    return new Promise(res => whenYT(() => {
-      if (players[key]) return res(players[key]);
-      const p = new YT.Player(el, Object.assign({ width: '100%', height: '100%', videoId: vid, events: { onReady: () => { allowAutoplay(p); res(p); }, onStateChange: e => onYTState(e) } }, ytOpts, opts));
-      players[key] = p;
-    }));
-  }
+  /* ---- 로컬 음악 파일 (YouTube 대신, 광고 없음) ---- */
+  // 파일은 audio/ 폴더. 각 곡은 원래 시작 지점부터 20초(+0.6초 여운)로 잘라 둠.
+  const SONG_FILES = [
+    'audio/song1_lionking.m4a',
+    'audio/song2_pirates.m4a',
+    'audio/song3_f1.m4a',
+    'audio/song4_inception.m4a',
+    'audio/song5_dune.m4a',
+  ];
+  const bgmAudio = document.getElementById('bgmAudio');
+  const songAudio = document.getElementById('songAudio');
+  // YouTube 플레이어와 같은 모양의 간단한 감싸개
+  const mkP = a => ({
+    el: a,
+    _fade: null,
+    playVideo() { const r = a.play(); if (r && r.catch) r.catch(err => console.warn('audio play', err && err.name)); },
+    pauseVideo() { a.pause(); },
+    getVolume() { return a.volume * 100; },
+    setVolume(v) { a.volume = Math.max(0, Math.min(100, v)) / 100; },
+    getCurrentTime() { return a.currentTime; },
+    seekTo(t) { try { a.currentTime = t; } catch (e) {} },
+    unMute() { a.muted = false; },
+    getPlayerState() { return a.ended ? 0 : (a.paused ? 2 : 1); },
+  });
+  const players = { bgm: mkP(bgmAudio), songs: mkP(songAudio) };
   function fadeOut(p, ms = 1500) {
-    if (!p || !p.getVolume) return;
+    if (!p) return;
+    clearInterval(p._fade);
     let v = p.getVolume(); const step = v / (ms / 50);
-    const t = setInterval(() => { v -= step; if (v <= 0) { clearInterval(t); p.pauseVideo(); p.setVolume(100); } else p.setVolume(v); }, 50);
+    p._fade = setInterval(() => { v -= step; if (v <= 0) { clearInterval(p._fade); p._fade = null; p.pauseVideo(); p.setVolume(100); } else p.setVolume(v); }, 50);
   }
 
   // 배경음악 (1페이지 대기 화면)
@@ -153,38 +184,37 @@
     clearWaitLimit();
     waitLimitT = setTimeout(() => { waitLimitT = null; bgmFade(3000); }, WAIT_MAX_SEC * 1000);
   }
-  let bgmWantPlay = false;   // 플레이어가 준비되기 전에 눌렀을 때
+  let bgmWantPlay = false;   // 자동재생이 막혔을 때 다음 클릭/키 입력에서 다시 시도
   function bgmStart(p) {
+    clearInterval(bgmFadeT);
     try { p.unMute(); p.setVolume(100); } catch (e) {}
-    try { if (p.getCurrentTime() < 0.5) p.seekTo(BGM_WAIT.start, true); } catch (e) {}
-    p.playVideo();
+    try { if (p.getCurrentTime() < 0.5 && BGM_WAIT.start) p.seekTo(BGM_WAIT.start, true); } catch (e) {}
+    const r = bgmAudio.play();
+    if (r && r.catch) r.catch(() => { bgmWantPlay = true; });
     f1on = true; bgmIcon();
     armWaitLimit();
-    // 시작이 막혔으면(버퍼링 등) 잠깐 뒤 한 번 더 시도
-    setTimeout(() => {
-      if (!f1on) return;
-      try { const st = p.getPlayerState(); if (st !== 1 && st !== 3) { p.unMute(); p.playVideo(); } } catch (e) {}
-    }, 1200);
   }
   f1btn.addEventListener('click', () => {
     const p = players.bgm;
     clearInterval(bgmFadeT);
     if (!f1on) {
-      if (!p || typeof p.playVideo !== 'function') { bgmWantPlay = true; f1on = true; bgmIcon(); }
-      else bgmStart(p);
+      bgmStart(p);
     } else {
       bgmWantPlay = false; clearWaitLimit();
-      if (p && p.pauseVideo) p.pauseVideo();
+      p.pauseVideo();
       f1on = false; bgmIcon();
     }
     focusBack();
   });
+  // 배경음악은 loop 속성으로 끝날 때까지 계속 반복
 
   // 다섯 곡
-  let songTimer = null, songBtn = null;
+  let songTimer = null, songBtn = null, songToken = 0;
   function stopSong() {
     clearInterval(songTimer); songTimer = null;
-    if (players.songs) players.songs.pauseVideo();
+    songToken++;
+    clearInterval(players.songs._fade); players.songs._fade = null;
+    players.songs.pauseVideo(); players.songs.setVolume(100);
     if (songBtn) { songBtn.classList.remove('on'); songBtn.querySelector('.ic').textContent = '▶'; songBtn.querySelector('.bar').style.width = '0'; }
     songBtn = null;
   }
@@ -192,38 +222,32 @@
     const b = e.target.closest('.song'); if (!b) return;
     if (songBtn === b) { stopSong(); return; }
     stopSong();
-    const x = SONGS[+b.dataset.i];
-    const p = players.songs; if (!p) return;
+    const idx = +b.dataset.i;
+    const p = players.songs;
     songBtn = b; b.classList.add('on'); b.querySelector('.ic').textContent = '❚❚';
     bgmFade();
+    const token = songToken;
+    if (songAudio.dataset.i !== String(idx)) { songAudio.src = SONG_FILES[idx]; songAudio.dataset.i = String(idx); }
     p.unMute(); p.setVolume(100);
-    p.loadVideoById({ videoId: x.id, startSeconds: x.start, endSeconds: x.start + SONG_LEN });
+    p.seekTo(0);
     p.playVideo();
-    const bar = b.querySelector('.bar'); let began = null;
+    const bar = b.querySelector('.bar');
     songTimer = setInterval(() => {
-      const t = p.getCurrentTime ? p.getCurrentTime() : 0;
-      if (p.getPlayerState() === 1 && began === null) began = 1;
-      const prog = Math.max(0, Math.min(1, (t - x.start) / SONG_LEN));
+      if (token !== songToken) return;
+      const t = p.getCurrentTime();
+      const prog = Math.max(0, Math.min(1, t / SONG_LEN));
       bar.style.width = (prog * 100) + '%';
-      if (began && (t >= x.start + SONG_LEN - 0.15 || p.getPlayerState() === 0)) { fadeOut(p, 400); stopSong(); }
+      if (t >= SONG_LEN - 0.15 || songAudio.ended) { fadeOut(p, 400); setTimeout(() => { if (token === songToken) stopSong(); }, 420); clearInterval(songTimer); songTimer = null; }
     }, 100);
     focusBack();
   });
 
-  // 플레이어 미리 생성 (클릭 순간에 사용자 제스처가 유지되도록)
-  whenYT(() => {
-    yt('bgm', 'ytBgm', BGM_WAIT.id).then(p => { if (bgmWantPlay) { bgmWantPlay = false; bgmStart(p); } });
-    yt('songs', 'ytSongs', SONGS[0].id);
-  });
-  function onYTState(e) {
-    // 배경음악은 끝날 때까지 계속 반복
-    if (players.bgm && e.target === players.bgm && e.data === YT.PlayerState.ENDED && f1on) {
-      e.target.seekTo(0, true); e.target.playVideo();
-    }
-  }
-  function allowAutoplay(p) {
-    try { const f = p.getIframe(); f.setAttribute('allow', 'autoplay; encrypted-media; fullscreen; picture-in-picture'); } catch (e) {}
-  }
+  // 자동재생이 막힌 경우: 첫 클릭이나 키 입력 때 배경음악 재생을 다시 시도
+  const unlock = () => {
+    if (bgmWantPlay && f1on) { bgmWantPlay = false; const r = bgmAudio.play(); if (r && r.catch) r.catch(() => {}); }
+  };
+  addEventListener('pointerdown', unlock, true);
+  addEventListener('keydown', unlock, true);
 
 
   /* ---- Vimeo: Next Floor ---- */
@@ -253,10 +277,79 @@
   nfBtn.addEventListener('click', nfToggle);
   document.getElementById('nfShield').addEventListener('click', () => { if (nfDone) next(); else nfToggle(); });
 
+
+  /* ---- 보색 대비: 예시 자동 전환 + 색상환 강조 ---- */
+  (() => {
+    const stage = document.getElementById('compStage');
+    if (!stage) return;
+    const srcEl = document.getElementById('compSrc');
+    const wheel = document.getElementById('compWheel');
+    const segs = [...wheel.querySelectorAll('.seg')];
+    const line = document.getElementById('wheelLine');
+    const dotA = document.getElementById('wheelDotA');
+    const dotB = document.getElementById('wheelDotB');
+    const swA = document.getElementById('compSwA');
+    const swB = document.getElementById('compSwB');
+    const hex2hsl = hex => {
+      const n = parseInt(hex.slice(1), 16);
+      let r = (n >> 16) / 255, g = ((n >> 8) & 255) / 255, b = (n & 255) / 255;
+      const mx = Math.max(r, g, b), mn = Math.min(r, g, b), d = mx - mn;
+      let h = 0;
+      if (d) {
+        if (mx === r) h = ((g - b) / d) % 6; else if (mx === g) h = (b - r) / d + 2; else h = (r - g) / d + 4;
+        h *= 60; if (h < 0) h += 360;
+      }
+      return h;
+    };
+    const pos = (hue, r) => { const a = (hue - 90) * Math.PI / 180; return [300 + r * Math.cos(a), 300 + r * Math.sin(a)]; };
+    function showPair(a, b) {
+      const ha = hex2hsl(a);
+      segs.forEach(p => {
+        const h = +p.dataset.h;
+        const d = x => { const v = Math.abs(h - x) % 360; return Math.min(v, 360 - v); };
+        p.classList.toggle('hi', d(ha) <= 16 || d(ha + 180) <= 16);
+      });
+      const [ax, ay] = pos(ha, 244), [bx, by] = pos(ha + 180, 244);
+      line.setAttribute('x1', ax.toFixed(1)); line.setAttribute('y1', ay.toFixed(1));
+      line.setAttribute('x2', bx.toFixed(1)); line.setAttribute('y2', by.toFixed(1));
+      dotA.setAttribute('cx', ax.toFixed(1)); dotA.setAttribute('cy', ay.toFixed(1)); dotA.setAttribute('fill', a);
+      dotB.setAttribute('cx', bx.toFixed(1)); dotB.setAttribute('cy', by.toFixed(1)); dotB.setAttribute('fill', b);
+      swA.style.background = a; swB.style.background = b;
+    }
+    const figs = COMP_EXAMPLES.map(x => {
+      const f = document.createElement('figure');
+      const im = document.createElement('img'); im.src = x.img; im.alt = x.src || '';
+      f.appendChild(im); stage.appendChild(f);
+      return f;
+    });
+    let k = -1, timer = null;
+    function show(i) {
+      k = i;
+      figs.forEach((f, n) => f.classList.toggle('on', n === i));
+      const x = COMP_EXAMPLES[i];
+      srcEl.textContent = x.src || '';
+      showPair(x.a, x.b);
+    }
+    function rest() {
+      figs.forEach(f => f.classList.remove('on'));
+      srcEl.textContent = '';
+      showPair(COMP_DUNE_PAIR.a, COMP_DUNE_PAIR.b);
+    }
+    window.compSlide = active => {
+      clearInterval(timer); timer = null;
+      if (!active) return;
+      if (!COMP_EXAMPLES.length) { rest(); return; }
+      show(0);
+      if (COMP_EXAMPLES.length > 1) timer = setInterval(() => show((k + 1) % COMP_EXAMPLES.length), COMP_INTERVAL);
+    };
+    rest();
+  })();
+
   /* ---- 슬라이드 진입/이탈 ---- */
   function enter(i) {
     const id = slides[i].id;
     if (id === 's4') vimeo(); // 미리 로드
+    if (window.compSlide) window.compSlide(id === 'sComp');
     const gv = document.querySelector('#sGold video'); if (gv) { if (id === 'sGold') { try { gv.currentTime = 0; } catch (e) {} gv.play().catch(() => {}); } else gv.pause(); }
     // 자체 영상/소리가 있는 슬라이드에 오면 배경음악 페이드아웃
     if (['s4', 's7'].includes(id)) bgmFade();
