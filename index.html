@@ -8,7 +8,20 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Nanum+Myeongjo:wght@800&family=Noto+Sans+KR:wght@400;600;700&family=Noto+Serif+KR:wght@700;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=20261212c">
+  <style>
+    /* 세계관 단계 레이아웃 (style.css가 캐시돼 있어도 유지되도록 함께 둠) */
+    #s9 .wstep{position:absolute;inset:0;background:#000;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding-top:44px;box-sizing:border-box}
+    #s9 .wstep.f{opacity:0;visibility:hidden;transition:opacity .7s ease;transform:none}
+    #s9 .wstep.f.on{opacity:1;visibility:visible}
+    #s9 .wimg{flex:none;display:block;object-fit:contain;max-height:55%;background-color:#000}
+    #s9 .wsrc{position:static;margin-top:12px;height:20px;text-align:center}
+    #s9 .wtxt{margin-top:26px;text-align:center;width:1600px}
+    #s9 .wstep:not(:has(.wsrc)) .wtxt{margin-top:58px}
+    #s9 .wtitle{font-size:68px;line-height:1.25}
+    #s9 .wquote{font-size:42px;line-height:1.4;margin-top:18px}
+    #s9 .jyear{margin-top:18px}
+  </style>
 </head>
 <body>
 <div id="viewport"><div id="stage">
@@ -228,7 +241,7 @@
 <section class="slide" id="s9" data-section="세계관" style="background:#000">
   <!-- 1단계: 버틀레리안 지하드 -->
   <div class="wstep" id="wstep1">
-    <div class="wimg" id="st1img" style="width:782px;height:440px;background-image:url(img/jihad.jpg)"></div>
+    <img class="wimg" id="st1img" src="img/jihad.jpg" alt="버틀레리안 지하드" style="width:782px;height:440px;object-fit:contain">
     <div class="illus-src wsrc jihad-src">출처: 『Dune: The Machine Crusade』(Brian Herbert · Kevin J. Anderson) 표지 그림</div>
     <div class="wtxt" id="st1txt">
       <div class="ol wtitle">버틀레리안 지하드</div>
@@ -238,7 +251,7 @@
   </div>
   <!-- 2단계: 스파이스 (클릭하면 나타남) -->
   <div class="wstep f" data-s="1" id="wstep2">
-    <div class="wimg" id="st2img" style="width:602px;height:440px;background-image:url(img/spice.jpg)"></div>
+    <img class="wimg" id="st2img" src="img/spice.jpg" alt="스파이스" style="width:602px;height:440px;object-fit:contain">
     <div class="wtxt" id="st2txt">
       <div class="ol wtitle">스파이스</div>
       <div class="ol wquote">우주를 움직이는 단 하나의 자원.</div>
@@ -329,6 +342,6 @@
 </div></div>
 <div id="hint">← → 이동 · F 전체화면 · G 설계도</div>
 <script src="https://player.vimeo.com/api/player.js"></script>
-<script src="deck.js"></script>
+<script src="deck.js?v=20261212c"></script>
 </body>
 </html>
