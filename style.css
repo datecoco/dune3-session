@@ -308,20 +308,22 @@ body:has(#s0.active) #hint,body:has(#sEnd.active) #hint{display:none}
 #sComp .compsw .hx{margin-top:12px;font-family:"Pretendard","Noto Sans KR",sans-serif;font-size:28px;letter-spacing:.06em;color:rgba(244,239,230,.75)}
 
 /* 하츠네 미쿠 · 취향과 안목 */
-#sDps .mikuimg{position:absolute;left:680px;top:70px;width:560px;height:853px}
+#sDps .mikuimg{position:absolute;left:661px;top:70px;width:521px;height:853px}
 #sDps .mikuimg img{display:block;width:100%;height:100%;object-fit:contain}
-#sDps .miku-src{left:680px;width:560px;top:950px}
-#sDps .miku-col{top:250px}
-#sDps .miku-col.t{left:80px;width:560px;text-align:center}
-#sDps .miku-col.a{left:1300px;width:540px}
-#sDps .miku-col .k{font-family:var(--serif);font-weight:900;font-size:104px;line-height:1.1;letter-spacing:.04em;color:rgba(244,239,230,.62)}
-#sDps .miku-col.a .k{color:#fff}
-#sDps .miku-col .v{margin-top:18px;font-family:var(--serif);font-weight:700;font-size:52px;color:var(--sand);letter-spacing:-.01em}
-#sDps .pts{list-style:none;margin-top:70px}
-#sDps .pts li{position:relative;padding-left:34px;margin-top:30px;font-family:"Pretendard","Noto Sans KR",sans-serif;font-weight:500;font-size:36px;line-height:1.3;color:rgba(244,239,230,.88);letter-spacing:.01em;white-space:nowrap}
-#sDps .pts li::before{content:"";position:absolute;left:0;top:.55em;width:12px;height:12px;border-radius:50%;background:#fff}
-#sDps .pts li .swatch{display:inline-block;width:44px;height:44px;vertical-align:-8px;margin-right:14px;border:1.5px solid rgba(244,239,230,.35)}
-#sDps .pts li .hx{margin-left:10px;font-size:28px;color:rgba(244,239,230,.55);letter-spacing:.05em}
+#sDps .miku-src{left:661px;width:521px;top:949px}
+#sDps .fxt{white-space:nowrap}
+#sDps .t-k,#sDps .a-k{font-family:var(--serif);font-weight:900;font-size:104px;line-height:114.4px;height:115px;letter-spacing:.04em}
+#sDps .t-k{left:160px;width:400px;top:337px;text-align:center;color:rgba(244,239,230,.62)}
+#sDps .a-k{left:1300px;top:338px;color:#fff}
+#sDps .t-v,#sDps .a-v{font-family:"Pretendard Variable",Pretendard,sans-serif;font-weight:700;font-size:52px;line-height:62px;height:62px;color:var(--sand);letter-spacing:-.01em}
+#sDps .t-v{left:160px;width:400px;top:470px;text-align:center}
+#sDps .a-v{left:1300px;top:471px}
+#sDps .fxt.b{font-family:"Pretendard Variable",Pretendard,sans-serif;font-weight:500;font-size:24px;line-height:46.8px;height:47px;color:rgba(244,239,230,.88);letter-spacing:.015em}
+#sDps .b1{left:1383px;top:602px} #sDps .b2{left:1334px;top:650px} #sDps .b3{left:1334px;top:696px}
+#sDps .b .hx{color:rgba(244,239,230,.55);letter-spacing:.058em}
+#sDps .fxdot{position:absolute;left:1300px;width:12px;height:12px;border-radius:50%;background:#fff}
+#sDps .d1{top:623px} #sDps .d2{top:670px} #sDps .d3{top:717px}
+#sDps .fxsw{position:absolute;left:1334px;top:606px;width:40px;height:40px;background:#39C5BB;border:1px solid rgba(244,239,230,.35);box-sizing:border-box}
 
 /* 8 보색 · 생활 속 보색 예시 */
 #sComp .cex{position:absolute;left:80px;top:818px;width:1180px;height:210px;display:flex;justify-content:space-between}
@@ -372,26 +374,28 @@ body:has(#s0.active) #hint,body:has(#sEnd.active) #hint{display:none}
 
 /* 배경은 전부 순수 검정 #000 (레터박스와 같은 색) */
 html,body,#viewport,#stage{background:#000!important}
-#s9,#st2txt{background:#000!important}
+#s9{background:#000!important}
 
 /* 글꼴: 큰 제목·인용·이름은 명조(Noto Serif KR) 유지, 시대 배경 종이는 Gaegu 유지, 나머지는 Pretendard */
-#sDps .miku-col .v{font-family:"Pretendard Variable",Pretendard,sans-serif}
 .song .ic{font-family:"Pretendard Variable",Pretendard,sans-serif}
 .small,.btn,.lbl,.song .no,.song .s,.mini .cap span,.sw .h,#blueprint .zl,.tlsvg .tm,.tlsvg .tcs,.tlsvg .tl,.cap,.tlsvg .tsm,.tlsvg .bd,.tlsvg .tar,.lg,.gh,.gd,.pie .in2,.pie .rim,.pie .co2,.pie .cap2,.pie .tick,.pie .co3,.gcard figcaption,.gline,.gcard.ph .phbox{font-family:"Pretendard Variable",Pretendard,sans-serif}
 .pageno,.illus-src,#s3 .quote .att,.fq .att,.jyear,.chant .chantsub,#sDps .pts li,#sComp .compsw .hx,#sComp .cex-label,#sWhanki .wk-size,#sGold .goldimg .tk text{font-family:"Pretendard Variable",Pretendard,sans-serif}
 .ol,.dtitle,.pname,.goldtitle,.comptitle,.goldratio{font-family:var(--serif)}
 
-/* 세계관: 단계마다 이미지 가운데 위, 출처, 그 아래 가운데 글 */
-#s9 .wstep{position:absolute;inset:0;background:#000;display:flex;flex-direction:column;align-items:center;padding-top:44px}
+/* 세계관 — 피그마 구도 */
+#s9 .wstep{position:absolute;inset:0;background:#000}
 #s9 .wstep.f{opacity:0;visibility:hidden;transition:opacity .7s ease;transform:none}
 #s9 .wstep.f.on{opacity:1;visibility:visible}
-#s9 .wimg{flex:none;display:block;object-fit:contain;max-height:55%;background-color:#000}
-#s9 .wsrc{position:static;margin-top:12px;height:20px}
-#s9 .wtxt{margin-top:26px;text-align:center;width:1600px}
-#s9 .wstep:not(:has(.wsrc)) .wtxt{margin-top:58px}
-#s9 .wtitle{font-size:68px;line-height:1.25}
-#s9 .wquote{font-size:42px;line-height:1.4;margin-top:18px}
-#s9 .jyear{margin-top:18px}
+#s9 .wimg{position:absolute;display:block;object-fit:contain;background-color:#000;max-height:none}
+#s9 #st1img{left:380px;top:68px;width:1161px!important;height:653px!important}
+#s9 #st2img{left:481px;top:44px;width:958px!important;height:700px!important}
+#s9 .wsrc{position:absolute;left:559px;width:800px;top:737px;margin:0;height:23px;line-height:22.9px;font-size:18px;letter-spacing:.3525px;text-align:center}
+#s9 .wtxt{position:absolute;inset:0;margin:0;width:auto;background:none!important;pointer-events:none}
+#s9 .wtitle,#s9 .wquote,#s9 .jyear{position:absolute;left:0;right:0;margin:0;text-align:center;white-space:nowrap}
+#s9 .wtitle{font-size:68px;line-height:85px;height:85px}
+#s9 .wquote{font-size:42px;line-height:58.8px;height:59px}
+#s9 #st1txt .wtitle{top:783px} #s9 #st1txt .wquote{top:886px} #s9 #st1txt .jyear{top:960px;line-height:48px;height:48px}
+#s9 #st2txt .wtitle{top:774px} #s9 #st2txt .wquote{top:885px}
 
 /* 시대 배경: 막대 칸 안의 구간 이름 */
 #sT .pie .hw.inbar{fill:#1f1712;paint-order:stroke;stroke:#f3ead8;stroke-width:5px;stroke-linejoin:round;stroke-opacity:.75}
@@ -399,3 +403,35 @@ html,body,#viewport,#stage{background:#000!important}
 /* 굿즈 슬라이드: 모든 글자 프리텐다드 (제목은 굵게) */
 #sG, #sG *{font-family:"Pretendard Variable",Pretendard,sans-serif!important}
 #sG .dtitle, #sG .gname, #sG b{font-weight:800}
+
+/* ===== 피그마 구도 (원본: 피그마 슬라이드 파일) ===== */
+/* 6 푸코 */
+#s2 .center-stack{display:block;transform:none}
+#s2 .center-stack>div{position:absolute;left:0;right:0;margin:0;text-align:center;white-space:nowrap}
+#s2 .fq .ol{line-height:108.8px;height:109px}
+#s2 .center-stack>div:nth-child(1){top:331px}
+#s2 .center-stack>div:nth-child(2){top:440px}
+#s2 .center-stack>div:nth-child(3){top:549px}
+#s2 .fq .att{top:754px;line-height:36px;height:36px}
+/* 7 황금비 */
+#sGold .goldtitle{top:128px;line-height:63px;height:63px}
+#sGold .goldvid{left:183px;top:279px;width:363px;height:646px}
+#sGold .goldvid-src{left:168px;width:392px;top:941px}
+#sGold .goldimg{left:707px;top:279px;width:1044px;height:645px}
+#sGold .goldimg-src{left:1041.5px;width:400px;top:941px}
+#sGold .goldvid-src,#sGold .goldimg-src{font-size:17.6px;line-height:22.9px;letter-spacing:.3525px}
+/* 8 보색 */
+#sComp .comptitle{top:128px;line-height:63px;height:63px}
+#sComp .cx-col{left:0;top:0;width:1920px;height:1080px;pointer-events:none}
+#sComp .cx-left .cx-stage{position:absolute;left:35px;top:212px;width:456px;height:572px}
+#sComp .cx-dune{position:absolute;left:512px;top:212px;width:1372px;height:572px}
+#sComp .cx-dune img{width:100%;height:100%}
+#sComp .cx-col .wheel{position:absolute;margin:0}
+#sComp .cx-left .wheel{left:209px;top:805px}
+#sComp .cx-right .wheel{left:1144px;top:805px}
+#sComp .cx-src{width:400px;top:941px;font-size:18px;line-height:22.9px;letter-spacing:.3525px}
+#sComp .cx-left .cx-src{left:63px}
+#sComp .cx-right .cx-src{left:998px}
+/* 14 우주 (바닥선 삭제됨) */
+#sWhanki .wk-punch{top:802px;line-height:86px}
+#sWhanki .wk-imax{top:894px;line-height:86px}
