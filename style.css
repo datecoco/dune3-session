@@ -342,7 +342,7 @@ body:has(#s0.active) #hint,body:has(#sEnd.active) #hint{display:none}
 #sWhanki .wk-floor{position:absolute;left:486.5px;top:700px;width:947.0px;height:1.5px;background:rgba(244,239,230,.28)}
 #sWhanki .wk-src{left:auto;right:793.5px;width:auto;top:712px;text-align:right;line-height:50px}
 #sWhanki .wk-hlabel{left:1185.0px;width:240px;top:712px;text-align:center;font-size:20px;color:rgba(244,239,230,.5)}
-#sWhanki .wk-size{left:546.5px;width:580px;top:712px;line-height:50px;text-align:center;font-family:"Pretendard","Noto Sans KR",sans-serif;font-weight:500;font-size:40px;letter-spacing:.08em;color:rgba(244,239,230,.85)}
+#sWhanki .wk-size{left:546.5px;width:580px;top:712px;text-align:center;font-size:20px;color:rgba(244,239,230,.5);letter-spacing:.01em}
 #sWhanki .wk-punch{left:0;right:0;top:852px;text-align:center;font-size:60px;letter-spacing:.02em}
 #sWhanki .wk-imax{left:0;right:0;top:944px;text-align:center;font-size:60px;letter-spacing:.02em;color:var(--spice)}
 
