@@ -79,6 +79,15 @@
   const shown = i => frags(i).filter(g => g[0].classList.contains('on')).length;
   const setG = (g, on) => g.forEach(e => e.classList.toggle('on', on));
 
+  // 페이지 번호: 프래그먼트(클릭 단계)가 있는 슬라이드는 단계마다 한 장으로 셈
+  const pagesOf = i => 1 + frags(i).length;
+  function updatePageNo() {
+    const pn = document.getElementById('pageNo');
+    let before = 0, total = 0;
+    for (let k = 0; k < N; k++) { if (k < cur) before += pagesOf(k); total += pagesOf(k); }
+    pn.textContent = (before + 1 + shown(cur)) + ' / ' + total;
+    pn.style.display = cur <= 1 ? 'none' : '';
+  }
   function go(i, fragsOn = 0) {
     i = Math.max(0, Math.min(N - 1, i));
     const prev = cur;
@@ -87,20 +96,18 @@
     frags(i).forEach((g, k) => setG(g, k < fragsOn));
     cur = i;
     const s = slides[i];
-    const pn = document.getElementById('pageNo');
-    pn.textContent = (i + 1) + ' / ' + N;
-    pn.style.display = i <= 1 ? 'none' : '';
+    updatePageNo();
     if (location.hash !== '#' + (i + 1)) history.replaceState(null, '', '#' + (i + 1));
     enter(i);
   }
   function next() {
     const f = frags(cur), n = shown(cur);
-    if (n < f.length) { setG(f[n], true); return; }
+    if (n < f.length) { setG(f[n], true); updatePageNo(); return; }
     if (cur < N - 1) go(cur + 1);
   }
   function prev() {
     const f = frags(cur), n = shown(cur);
-    if (n > 0) { setG(f[n - 1], false); return; }
+    if (n > 0) { setG(f[n - 1], false); updatePageNo(); return; }
     if (cur > 0) go(cur - 1, frags(cur - 1).length);
   }
 
