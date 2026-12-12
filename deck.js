@@ -16,7 +16,7 @@
      - img: 그림 파일 경로 (img/compx/ 폴더에 넣기)
      - src: 그림 아래 작은 출처 줄 (작품명 · 작가)
      - a, b: 색상환에서 강조할 보색 두 가지 (hex)
-     목록이 비어 있으면 왼쪽은 비워 두고, 색상환은 듄의 주황↔파랑을 보여 줌.
+     목록이 비어 있으면 왼쪽은 비워 두고, 왼쪽 작은 색상환은 듄의 주황↔파랑을 보여 줌.
      마지막 예시 뒤에는 다시 첫 예시로 돌아감.
      그림이 2장 이상이면 COMP_INTERVAL마다 자동으로 넘어감 (클릭 없음). */
   const COMP_EXAMPLES = [
@@ -283,13 +283,13 @@
     const stage = document.getElementById('compStage');
     if (!stage) return;
     const srcEl = document.getElementById('compSrc');
-    const wheel = document.getElementById('compWheel');
-    const segs = [...wheel.querySelectorAll('.seg')];
-    const line = document.getElementById('wheelLine');
-    const dotA = document.getElementById('wheelDotA');
-    const dotB = document.getElementById('wheelDotB');
-    const swA = document.getElementById('compSwA');
-    const swB = document.getElementById('compSwB');
+    // 작은 색상환 두 개: 왼쪽(명화, 넘어갈 때마다 바뀜) / 오른쪽(듄, 주황↔파랑 고정)
+    const mkWheel = sfx => {
+      const wheel = document.getElementById('compWheel' + sfx);
+      return { segs: [...wheel.querySelectorAll('.seg')], line: document.getElementById('wheelLine' + sfx),
+               dotA: document.getElementById('wheelDotA' + sfx), dotB: document.getElementById('wheelDotB' + sfx) };
+    };
+    const wheelL = mkWheel('L'), wheelR = mkWheel('R');
     const hex2hsl = hex => {
       const n = parseInt(hex.slice(1), 16);
       let r = (n >> 16) / 255, g = ((n >> 8) & 255) / 255, b = (n & 255) / 255;
@@ -302,19 +302,18 @@
       return h;
     };
     const pos = (hue, r) => { const a = (hue - 90) * Math.PI / 180; return [300 + r * Math.cos(a), 300 + r * Math.sin(a)]; };
-    function showPair(a, b) {
+    function showPair(w, a, b) {
       const ha = hex2hsl(a);
-      segs.forEach(p => {
+      w.segs.forEach(p => {
         const h = +p.dataset.h;
-        const d = x => { const v = Math.abs(h - x) % 360; return Math.min(v, 360 - v); };
-        p.classList.toggle('hi', d(ha) <= 16 || d(ha + 180) <= 16);
+        const dd = x => { const v = Math.abs(h - x) % 360; return Math.min(v, 360 - v); };
+        p.classList.toggle('hi', dd(ha) <= 16 || dd(ha + 180) <= 16);
       });
       const [ax, ay] = pos(ha, 244), [bx, by] = pos(ha + 180, 244);
-      line.setAttribute('x1', ax.toFixed(1)); line.setAttribute('y1', ay.toFixed(1));
-      line.setAttribute('x2', bx.toFixed(1)); line.setAttribute('y2', by.toFixed(1));
-      dotA.setAttribute('cx', ax.toFixed(1)); dotA.setAttribute('cy', ay.toFixed(1)); dotA.setAttribute('fill', a);
-      dotB.setAttribute('cx', bx.toFixed(1)); dotB.setAttribute('cy', by.toFixed(1)); dotB.setAttribute('fill', b);
-      swA.style.background = a; swB.style.background = b;
+      w.line.setAttribute('x1', ax.toFixed(1)); w.line.setAttribute('y1', ay.toFixed(1));
+      w.line.setAttribute('x2', bx.toFixed(1)); w.line.setAttribute('y2', by.toFixed(1));
+      w.dotA.setAttribute('cx', ax.toFixed(1)); w.dotA.setAttribute('cy', ay.toFixed(1)); w.dotA.setAttribute('fill', a);
+      w.dotB.setAttribute('cx', bx.toFixed(1)); w.dotB.setAttribute('cy', by.toFixed(1)); w.dotB.setAttribute('fill', b);
     }
     const figs = COMP_EXAMPLES.map(x => {
       const f = document.createElement('figure');
@@ -328,12 +327,12 @@
       figs.forEach((f, n) => f.classList.toggle('on', n === i));
       const x = COMP_EXAMPLES[i];
       srcEl.textContent = x.src || '';
-      showPair(x.a, x.b);
+      showPair(wheelL, x.a, x.b);
     }
     function rest() {
       figs.forEach(f => f.classList.remove('on'));
       srcEl.textContent = '';
-      showPair(COMP_DUNE_PAIR.a, COMP_DUNE_PAIR.b);
+      showPair(wheelL, COMP_DUNE_PAIR.a, COMP_DUNE_PAIR.b);
     }
     window.compSlide = active => {
       clearInterval(timer); timer = null;
@@ -342,6 +341,7 @@
       show(0);
       if (COMP_EXAMPLES.length > 1) timer = setInterval(() => show((k + 1) % COMP_EXAMPLES.length), COMP_INTERVAL);
     };
+    showPair(wheelR, COMP_DUNE_PAIR.a, COMP_DUNE_PAIR.b);
     rest();
   })();
 
