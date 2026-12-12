@@ -241,7 +241,7 @@ html,body{width:100%;height:100%;background:#000;overflow:hidden;color:var(--ink
 .fq .ol{font-family:"Noto Serif KR","Nanum Myeongjo",serif;font-weight:700;-webkit-text-stroke:0;text-shadow:none;letter-spacing:-.025em;font-size:68px;line-height:1.6;color:#f4efe6}
 .fq .att{font-family:"Pretendard","Noto Sans KR",sans-serif;font-weight:500;font-size:30px;letter-spacing:.1em;color:var(--sand);margin-top:60px}
 
-.pie .hw.mo{font-size:30px;fill:#4a3b2c}
+.pie .hw.mo{font-size:21px;fill:#4a3b2c}
 .pie .hw.mid{font-size:36px;fill:#c0622a}
 
 .pie .hw.zs{font-size:26px}
@@ -395,3 +395,7 @@ html,body,#viewport,#stage{background:#000!important}
 
 /* 시대 배경: 막대 칸 안의 구간 이름 */
 #sT .pie .hw.inbar{fill:#1f1712;paint-order:stroke;stroke:#f3ead8;stroke-width:5px;stroke-linejoin:round;stroke-opacity:.75}
+
+/* 굿즈 슬라이드: 모든 글자 프리텐다드 (제목은 굵게) */
+#sG, #sG *{font-family:"Pretendard Variable",Pretendard,sans-serif!important}
+#sG .dtitle, #sG .gname, #sG b{font-weight:800}
