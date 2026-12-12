@@ -8,19 +8,22 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Nanum+Myeongjo:wght@800&family=Noto+Sans+KR:wght@400;600;700&family=Noto+Serif+KR:wght@700;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="style.css?v=20261212d">
+<link rel="stylesheet" href="style.css?v=20261212e">
   <style>
-    /* 세계관 단계 레이아웃 (style.css가 캐시돼 있어도 유지되도록 함께 둠) */
-    #s9 .wstep{position:absolute;inset:0;background:#000;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding-top:44px;box-sizing:border-box}
+    /* 세계관 단계 레이아웃 — 피그마 구도 (1920×1080 기준 절대 위치) */
+    #s9 .wstep{position:absolute;inset:0;background:#000}
     #s9 .wstep.f{opacity:0;visibility:hidden;transition:opacity .7s ease;transform:none}
     #s9 .wstep.f.on{opacity:1;visibility:visible}
-    #s9 .wimg{flex:none;display:block;object-fit:contain;max-height:55%;background-color:#000}
-    #s9 .wsrc{position:static;margin-top:12px;height:20px;text-align:center}
-    #s9 .wtxt{margin-top:26px;text-align:center;width:1600px}
-    #s9 .wstep:not(:has(.wsrc)) .wtxt{margin-top:58px}
-    #s9 .wtitle{font-size:68px;line-height:1.25}
-    #s9 .wquote{font-size:42px;line-height:1.4;margin-top:18px}
-    #s9 .jyear{margin-top:18px}
+    #s9 .wimg{position:absolute;display:block;object-fit:contain;background-color:#000;max-height:none}
+    #s9 #st1img{left:380px;top:68px;width:1161px!important;height:653px!important}
+    #s9 #st2img{left:481px;top:44px;width:958px!important;height:700px!important}
+    #s9 .wsrc{position:absolute;left:559px;width:800px;top:737px;margin:0;height:23px;line-height:22.9px;font-size:18px;letter-spacing:.3525px;text-align:center}
+    #s9 .wtxt{position:absolute;inset:0;margin:0;width:auto;background:none!important;pointer-events:none}
+    #s9 .wtitle,#s9 .wquote,#s9 .jyear{position:absolute;left:0;right:0;margin:0;text-align:center;white-space:nowrap}
+    #s9 .wtitle{font-size:68px;line-height:85px;height:85px}
+    #s9 .wquote{font-size:42px;line-height:58.8px;height:59px}
+    #s9 #st1txt .wtitle{top:783px} #s9 #st1txt .wquote{top:886px} #s9 #st1txt .jyear{top:960px;line-height:48px;height:48px}
+    #s9 #st2txt .wtitle{top:774px} #s9 #st2txt .wquote{top:885px}
   </style>
 </head>
 <body>
@@ -41,15 +44,16 @@
 <section class="slide black" id="sDps" data-section="취향과 안목">
   <div class="mikuimg"><img src="img/miku_lam_v6.png" alt="하츠네 미쿠 V6 (일러스트 LAM)"></div>
   <div class="illus-src miku-src">출처: Crypton Future Media · 일러스트 LAM</div>
-  <div class="abs miku-col t"><div class="k">취향</div><div class="v">그냥 좋아</div></div>
-  <div class="abs miku-col a">
-    <div class="k">안목</div><div class="v">왜 좋은지 안다</div>
-    <ul class="pts">
-      <li><span class="swatch" style="background:#39C5BB"></span>대표색 청록 <span class="hx">#39C5BB</span></li>
-      <li>한눈에 알아보는 트윈테일</li>
-      <li>청록 · 회색 · 검정, 절제된 색</li>
-    </ul>
-  </div>
+  <div class="abs fxt t-k">취향</div>
+  <div class="abs fxt t-v">그냥 좋아</div>
+  <div class="abs fxt a-k">안목</div>
+  <div class="abs fxt a-v">왜 좋은지 안다</div>
+  <i class="fxdot d1"></i><span class="fxsw"></span>
+  <div class="abs fxt b b1">대표색 청록 <span class="hx">#39C5BB</span></div>
+  <i class="fxdot d2"></i>
+  <div class="abs fxt b b2">한눈에 알아보는 트윈테일</div>
+  <i class="fxdot d3"></i>
+  <div class="abs fxt b b3">청록 · 회색 · 검정, 절제된 색</div>
 </section>
 
 <!-- 4 빌뇌브 -->
@@ -240,7 +244,7 @@
     <div class="wtxt" id="st1txt">
       <div class="ol wtitle">버틀레리안 지하드</div>
       <div class="ol wquote">“인간의 정신을 닮은 기계를 만들지 말라.”</div>
-      <div class="jyear">201~108 BG (Before Guild)<br><span>(지금부터 약 9,800년 뒤 · 추정치)</span></div>
+      <div class="jyear">201~108 BG (Before Guild)</div>
     </div>
   </div>
   <!-- 2단계: 스파이스 (클릭하면 나타남) -->
@@ -259,7 +263,6 @@
 <section class="slide black" id="sWhanki" data-section="극장에서 봐야 하는 이유">
   <div class="wk-art"><img src="img/whanki_universe.jpg" alt="김환기, 우주 (Universe 5-IV-71 #200), 1971"></div>
   <svg class="wk-person" viewBox="0 0 60 170" aria-hidden="true"><circle cx="30" cy="14" r="12.5"/><path d="M17,30 Q30,26 43,30 L47,52 L49,98 Q49,104 44,104 Q40,104 40,98 L38.5,66 L38,104 L36,166 Q36,170 31.5,170 Q28.5,170 28.5,166 L30,112 L27,166 Q27,170 23,170 Q19,170 19,166 L17,104 L16.5,66 L15,98 Q15,104 11,104 Q6,104 6,98 L8,52 Z"/></svg>
-  <div class="wk-floor"></div>
   <div class="abs small wk-hlabel">사람 170cm</div>
   <div class="abs wk-size">254 × 254 cm</div>
   <div class="abs ol wk-punch">화면에선 엽서, 앞에 서면 벽</div>
@@ -335,6 +338,6 @@
 </div></div>
 <div id="hint">← → 이동 · F 전체화면 · G 설계도</div>
 <script src="https://player.vimeo.com/api/player.js"></script>
-<script src="deck.js?v=20261212d"></script>
+<script src="deck.js?v=20261212e"></script>
 </body>
 </html>
