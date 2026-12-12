@@ -383,9 +383,9 @@ html,body,#viewport,#stage{background:#000!important}
 
 /* 세계관: 단계마다 이미지 가운데 위, 출처, 그 아래 가운데 글 */
 #s9 .wstep{position:absolute;inset:0;background:#000;display:flex;flex-direction:column;align-items:center;padding-top:44px}
-#s9 .wstep.f{opacity:0;transition:opacity .7s ease;transform:none}
-#s9 .wstep.f.on{opacity:1}
-#s9 .wimg{flex:none;background-size:contain;background-repeat:no-repeat;background-position:center;background-color:#000}
+#s9 .wstep.f{opacity:0;visibility:hidden;transition:opacity .7s ease;transform:none}
+#s9 .wstep.f.on{opacity:1;visibility:visible}
+#s9 .wimg{flex:none;display:block;object-fit:contain;max-height:55%;background-color:#000}
 #s9 .wsrc{position:static;margin-top:12px;height:20px}
 #s9 .wtxt{margin-top:26px;text-align:center;width:1600px}
 #s9 .wstep:not(:has(.wsrc)) .wtxt{margin-top:58px}
