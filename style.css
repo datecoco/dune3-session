@@ -443,3 +443,24 @@ html,body,#viewport,#stage{background:#000!important}
 #songOv video.cur{display:block}
 #songOv .vsrc{display:none;position:absolute;right:28px;bottom:16px;font-family:"Pretendard Variable",Pretendard,sans-serif;font-size:15px;line-height:1.3;letter-spacing:.02em;color:rgba(244,239,230,.42);pointer-events:none;white-space:nowrap}
 #songOv .vsrc.cur{display:block}
+
+/* 굿즈: 개봉 1주차 특전 (CGV TTT, 메가박스 돌비 포스터) */
+.gcards.cgv .gcard.perk{width:544px;flex-direction:row;height:380px}
+.gcards.cgv .gcard.perk img{width:250px;height:100%;object-fit:contain;background:#f3efe6}
+.gcards.cgv .gcard.perk figcaption{align-self:center;padding:0 22px}
+#sG .gsrc{margin-top:8px;font-size:14px;line-height:1.3;letter-spacing:.02em;color:rgba(244,239,230,.42)}
+
+/* 릴레이 상영회 슬라이드 */
+#sRelay, #sRelay *{font-family:"Pretendard Variable",Pretendard,sans-serif!important}
+#sRelay .dtitle{font-weight:800}
+#sRelay .rimg{position:absolute;top:236px;width:540px;margin:0}
+#sRelay .rimg img{display:block;width:540px;height:675px;object-fit:contain;background:#000}
+#sRelay .rimg figcaption{margin-top:8px;text-align:center;font-size:15px;line-height:1.3;letter-spacing:.02em;color:rgba(244,239,230,.42)}
+#sRelay .rdates{left:1300px;top:262px;width:520px}
+#sRelay .rrow{padding:18px 0;border-bottom:1px solid rgba(255,255,255,.12)}
+#sRelay .rrow b{display:block;font-size:34px;font-weight:800;color:#fff}
+#sRelay .rrow span{display:block;margin-top:4px;font-size:26px;color:#e49a45;font-weight:600}
+#sRelay .revt{margin-top:40px}
+#sRelay .revt b{display:block;font-size:26px;font-weight:800;color:#fff}
+#sRelay .revt span{display:block;margin-top:8px;font-size:22px;line-height:1.45;color:rgba(255,255,255,.75);word-break:keep-all}
+#sRelay .revt span.sub{margin-top:18px;font-size:20px;color:rgba(255,255,255,.55)}
