@@ -467,3 +467,10 @@ html,body,#viewport,#stage{background:#000!important}
 
 /* 스파이스 그림 출처 */
 #s9 .spice-src{top:748px}
+
+/* 3 목차 */
+#sToc .toc{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);margin:0;padding:0;list-style:none;display:grid;grid-template-columns:auto auto auto;align-items:baseline;column-gap:48px;row-gap:44px}
+#sToc .toc li{display:contents}
+#sToc .tocno{font-family:"Pretendard Variable",Pretendard,sans-serif;font-weight:500;font-size:34px;letter-spacing:.06em;color:rgba(228,154,69,.85);text-align:right}
+#sToc .tocname{font-family:var(--serif);font-weight:700;font-size:68px;line-height:1.2;letter-spacing:-.025em;color:#f4efe6;white-space:nowrap}
+#sToc .tocsub{font-family:"Pretendard Variable",Pretendard,sans-serif;font-weight:400;font-size:32px;color:rgba(244,239,230,.5);white-space:nowrap}
