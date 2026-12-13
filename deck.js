@@ -1,6 +1,6 @@
 (() => {
   /* ===== 설정 (시작 초는 여기서 바꾸면 됨) ===== */
-  const BGM_WAIT = { file: 'audio/bgm_wait.m4a?v=20261213n', start: 0 };        // 1페이지 대기 화면 배경음악: 듄 2 OST "A Time of Quiet Between the Storms" (WaterTower Music 공식) — 여기 id만 바꾸면 됨
+  const BGM_WAIT = { file: 'audio/bgm_wait.m4a?v=20261213o', start: 0 };        // 1페이지 대기 화면 배경음악: 듄 2 OST "A Time of Quiet Between the Storms" (WaterTower Music 공식) — 여기 id만 바꾸면 됨
   const WAIT_MAX_SEC = 270;                                  // 대기 배경음악은 누른 뒤 4분 30초까지만, 그 뒤 3초 동안 줄어들며 멈춤
   const SONGS = [
     { t: 'The Lion King', s: 'Circle of Life', id: 'GibiNy4d4gc', start: 0 },
@@ -145,11 +145,11 @@
   // type 'video' = 공연 영상을 전체 화면으로 재생, 'audio' = 소리만. 3번을 소리만으로 바꾸려면 그 줄 한 줄만 고치면 됨.
   // len = 재생 초(이 시간이 지나면 자동으로 줄어들며 멈춤). 파일은 len + 0.6초 여운으로 잘라 둠.
   const SONG_SRC = [
-    { type: 'video', file: 'img/songs/song1_lionking.mp4?v=20261213n', len: 20, src: '출처: Hans Zimmer Live (matogolf YouTube)' },
-    { type: 'video', file: 'img/songs/song2_pirates.mp4?v=20261213n', len: 30, src: '출처: Hans Zimmer Live (matogolf YouTube)' },
-    { type: 'video', file: 'img/songs/song3_darkknight.mp4?v=20261213n', len: 30, src: '출처: Hans Zimmer Live in Prague (2017) · YouTube' },
-    { type: 'video', file: 'img/songs/song4_inception.mp4?v=20261213n', len: 20, src: '출처: Hans Zimmer Live (matogolf YouTube)' },
-    { type: 'video', file: 'img/songs/song5_dune.mp4?v=20261213n', len: 20, src: '출처: Hans Zimmer Live (matogolf YouTube)' },
+    { type: 'video', file: 'img/songs/song1_lionking.mp4?v=20261213o', len: 20, src: '출처: Hans Zimmer Live (matogolf YouTube)' },
+    { type: 'video', file: 'img/songs/song2_pirates.mp4?v=20261213o', len: 30, src: '출처: Hans Zimmer Live (matogolf YouTube)' },
+    { type: 'video', file: 'img/songs/song3_darkknight.mp4?v=20261213o', len: 30, src: '출처: Hans Zimmer Live in Prague (2017) · YouTube' },
+    { type: 'video', file: 'img/songs/song4_inception.mp4?v=20261213o', len: 20, src: '출처: Hans Zimmer Live (matogolf YouTube)' },
+    { type: 'video', file: 'img/songs/song5_dune.mp4?v=20261213o', len: 20, src: '출처: Hans Zimmer Live (matogolf YouTube)' },
   ];
   const bgmAudio = document.getElementById('bgmAudio');
   const songAudio = document.getElementById('songAudio');
