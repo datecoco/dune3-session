@@ -141,15 +141,15 @@
   addEventListener('hashchange', () => { const n = parseInt(location.hash.slice(1)); if (n && n - 1 !== cur) go(n - 1); });
 
   /* ---- 로컬 음악 파일 (YouTube 대신, 광고 없음) ---- */
-  // 파일은 audio/ 폴더. 각 곡은 원래 시작 지점부터 20초(+0.6초 여운)로 잘라 둠.
+  // 파일은 audio/ (소리만) 또는 img/songs/ (공연 영상). 각 곡은 len초 + 0.6초 여운으로 잘라 둠.
   // type 'video' = 공연 영상을 전체 화면으로 재생, 'audio' = 소리만. 3번 F1을 영상으로 바꾸려면 그 줄 한 줄만 고치면 됨.
   // len = 재생 초(이 시간이 지나면 자동으로 줄어들며 멈춤). 파일은 len + 0.6초 여운으로 잘라 둠.
   const SONG_SRC = [
-    { type: 'audio', file: 'audio/song1_lionking.m4a', len: 20 },
+    { type: 'video', file: 'img/songs/song1_lionking.mp4?v=20261213g', len: 20, src: '출처: Hans Zimmer Live (matogolf YouTube)' },
     { type: 'video', file: 'img/songs/song2_pirates.mp4?v=20261213g', len: 30, src: '출처: Hans Zimmer Live (matogolf YouTube)' },
     { type: 'audio', file: 'audio/song3_f1.m4a', len: 20 },
-    { type: 'audio', file: 'audio/song4_inception.m4a', len: 20 },
-    { type: 'audio', file: 'audio/song5_dune.m4a', len: 20 },
+    { type: 'video', file: 'img/songs/song4_inception.mp4?v=20261213g', len: 20, src: '출처: Hans Zimmer Live (matogolf YouTube)' },
+    { type: 'video', file: 'img/songs/song5_dune.mp4?v=20261213g', len: 20, src: '출처: Hans Zimmer Live (matogolf YouTube)' },
   ];
   const bgmAudio = document.getElementById('bgmAudio');
   const songAudio = document.getElementById('songAudio');
