@@ -464,3 +464,6 @@ html,body,#viewport,#stage{background:#000!important}
 #sRelay .revt b{display:block;font-size:26px;font-weight:800;color:#fff}
 #sRelay .revt span{display:block;margin-top:8px;font-size:22px;line-height:1.45;color:rgba(255,255,255,.75);word-break:keep-all}
 #sRelay .revt span.sub{margin-top:18px;font-size:20px;color:rgba(255,255,255,.55)}
+
+/* 스파이스 그림 출처 */
+#s9 .spice-src{top:748px}
